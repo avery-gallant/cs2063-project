@@ -12,14 +12,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Ecampus">
         <activity
-            android:name=".CoursePageActivity"
+            android:name=".CourseListActivity"
             android:exported="false"
-
-            android:windowSoftInputMode="adjustResize">
-
-        </activity>
+            android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".CalendarActivity"
+            android:name=".CalendarMonthlyActivity"
             android:exported="true"
             android:theme="@style/Theme.Ecampus"
             android:windowSoftInputMode="adjustResize">
@@ -30,7 +27,19 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".MainCourseActivity"
+            android:name=".CourseDetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".CalendarWeeklyActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".EditEventActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".CalendarDailyActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

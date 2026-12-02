@@ -1,34 +1,44 @@
 package ca.unb.mobiledev.ecampus
+
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.recyclerview.widget.RecyclerView.Adapter
+import androidx.recyclerview.widget.RecyclerView
+import java.time.LocalDate
 
-class CalendarAdapter(val daysOfMonth: ArrayList<String>, val onItemListener: OnItemListener) : Adapter<CalendarViewHolder>() {
-    override fun onCreateViewHolder(
-        parent: ViewGroup,
-        viewType: Int
-    ): CalendarViewHolder {
-        var inflator: LayoutInflater = LayoutInflater.from(parent.context)
-        var view: View = inflator.inflate(R.layout.calendar_cell, parent, false)
-        var layoutParams: ViewGroup.LayoutParams = view.layoutParams
-        layoutParams.height = (parent.height*0.16666666).toInt()
-        return CalendarViewHolder(view,onItemListener)
+
+class CalendarAdapter(
+    private val days: ArrayList<LocalDate>,
+    private val onItemListener: OnItemListener
+) : RecyclerView.Adapter<CalendarViewHolder?>() {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CalendarViewHolder {
+        val inflater = LayoutInflater.from(parent.context)
+        val view: View = inflater.inflate(R.layout.calendar_cell, parent, false)
+        val layoutParams = view.layoutParams
+        if (days.size > 35)  //month view
+            layoutParams.height = (parent.height * 0.166666666).toInt()
+        else if (days.size > 15)  //month view
+            layoutParams.height = (parent.height * 0.2).toInt()
+        else  // week view
+            layoutParams.height = parent.height
+
+        return CalendarViewHolder(view, onItemListener, days)
     }
 
-    override fun onBindViewHolder(
-        holder: CalendarViewHolder,
-        position: Int
-    ) {
-        holder.dayOfMonth.text = daysOfMonth[position]
+    override fun onBindViewHolder(holder: CalendarViewHolder, position: Int) {
+        val date = days[position]
+        holder.dayOfMonth!!.text = date.dayOfMonth.toString()
+        if (date == CalendarUtils.selectedDate) holder.parentView!!.setBackgroundColor(Color.LTGRAY)
+        if (date.month != days[6].month){holder.dayOfMonth.setTextColor(Color.LTGRAY)}
+
     }
 
     override fun getItemCount(): Int {
-        return daysOfMonth.size
+        return days.size
     }
 
-    public interface OnItemListener
-    {
-        fun onItemClick(position: Int, dayText:String)
+    interface OnItemListener {
+        fun onItemClick(position: Int, date: LocalDate?)
     }
 }

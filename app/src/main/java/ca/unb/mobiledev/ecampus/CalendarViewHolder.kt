@@ -1,17 +1,29 @@
 package ca.unb.mobiledev.ecampus
 
 import android.view.View
-import androidx.recyclerview.widget.RecyclerView
-import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import android.widget.TextView
-public class CalendarViewHolder(itemView: View, val onItemListener : CalendarAdapter.OnItemListener) : ViewHolder(itemView), View.OnClickListener{
-    public val dayOfMonth: TextView = itemView.findViewById(R.id.cellDayText)
-    override fun onClick(v: View?) {
-        onItemListener.onItemClick(absoluteAdapterPosition,(dayOfMonth.text).toString())
-    }
+import androidx.recyclerview.widget.RecyclerView
+import ca.unb.mobiledev.ecampus.CalendarAdapter.OnItemListener
+import java.time.LocalDate
+
+
+class CalendarViewHolder(
+    itemView: View,
+    private val onItemListener: OnItemListener,
+    days: ArrayList<LocalDate>
+) : RecyclerView.ViewHolder(itemView), View.OnClickListener {
+    private val days: ArrayList<LocalDate>
+    val parentView: View?
+    val dayOfMonth: TextView?
 
     init {
-    itemView.setOnClickListener(this)
+        parentView = itemView.findViewById<View?>(R.id.parentView)
+        dayOfMonth = itemView.findViewById<TextView?>(R.id.cellDayText)
+        itemView.setOnClickListener(this)
+        this.days = days
     }
 
+    override fun onClick(view: View?) {
+        onItemListener.onItemClick(bindingAdapterPosition, days[bindingAdapterPosition])
+    }
 }
