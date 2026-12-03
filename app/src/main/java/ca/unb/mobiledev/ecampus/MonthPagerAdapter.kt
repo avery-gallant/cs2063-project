@@ -1,0 +1,50 @@
+package ca.unb.mobiledev.ecampus
+
+import android.util.Log
+import android.view.ViewGroup
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import java.time.LocalDate
+
+import java.time.temporal.ChronoUnit
+
+class MonthPagerAdapter(
+    private val centerMonth: LocalDate,
+    private val listener: CalendarAdapter.OnItemListener
+) : RecyclerView.Adapter<MonthPagerAdapter.PageViewHolder>() {
+
+    companion object {
+        val centerPage = 60
+        val pageCount:Int = centerPage * 2 + 1
+    }
+
+    class PageViewHolder(val grid: RecyclerView) : RecyclerView.ViewHolder(grid)
+
+    fun monthForPosition(position: Int): LocalDate {
+        return centerMonth.plusMonths((position - centerPage).toLong())
+    }
+
+    fun positionForMonth(month: LocalDate): Int {
+        return centerPage + ChronoUnit.MONTHS.between(centerMonth.withDayOfMonth(1), month.withDayOfMonth(1)).toInt()
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PageViewHolder {
+        val grid = RecyclerView(parent.context).apply {
+            layoutParams = ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT)
+            layoutManager = object : GridLayoutManager(parent.context, 7) {
+                override fun canScrollVertically() = false
+            }
+        }
+        return PageViewHolder(grid)
+    }
+
+    override fun onBindViewHolder(holder: PageViewHolder, position: Int) {
+        val days = CalendarUtils.daysInMonthArray(monthForPosition(position))
+        holder.grid.adapter = CalendarAdapter(days, listener)
+    }
+
+    override fun getItemCount():Int{
+        return pageCount
+    }
+}

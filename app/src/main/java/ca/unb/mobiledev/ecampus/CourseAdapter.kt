@@ -8,7 +8,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
 class CourseAdapter(
-    val items: MutableList<Course>,          // newest first
+    val items: MutableList<Course>,
     private val onOpen: (Course) -> Unit,
     private val onDelete: (Course) -> Unit
 ) : RecyclerView.Adapter<CourseAdapter.VH>() {
