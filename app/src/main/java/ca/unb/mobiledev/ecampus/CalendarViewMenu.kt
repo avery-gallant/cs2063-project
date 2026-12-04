@@ -15,6 +15,8 @@ object CalendarViewMenu {
         popup.menu.add(0, MONTH, 0, "Monthly")
         popup.menu.add(0, WEEK, 1, "Weekly")
         popup.menu.add(0, DAY, 2, "Daily")
+        popup.menu.add(0, 3, 3, "Export")
+        popup.menu.add(0, 4, 4, "Compare/Import")
         popup.menu.setGroupCheckable(0, true, true)
         popup.menu.findItem(current).isChecked = true
 
@@ -23,6 +25,8 @@ object CalendarViewMenu {
                 val target = when (item.itemId) {
                     MONTH -> CalendarMonthlyActivity::class.java
                     WEEK -> CalendarWeeklyActivity::class.java
+                    DAY -> CalendarDailyActivity::class.java
+                    3 -> CalendarDailyActivity::class.java
                     else -> CalendarDailyActivity::class.java
                 }
                 activity.startActivity(Intent(activity, target))

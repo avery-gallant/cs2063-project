@@ -28,7 +28,7 @@
             android:layout_height="48dp"
             android:background="@null"
             android:contentDescription="Change view"
-            android:src="@drawable/ic_menu"
+            android:src="@drawable/three_bars_menu"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 

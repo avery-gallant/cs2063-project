@@ -1,0 +1,113 @@
+package ca.unb.mobiledev.ecampus
+
+import android.content.Context
+import android.graphics.Color
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.time.LocalDate
+import java.time.LocalTime
+
+
+object CourseRepository {
+    val courses: MutableList<Course> = mutableListOf()
+    private var file: File? = null
+    private var loaded = false
+    fun loadIfNot(context: Context) {
+        if (loaded) return
+        val f = File(context.applicationContext.filesDir, "courses.json")
+        file = f
+        //courses.clear()
+        if (f.exists() && f.length() > 0) {
+            val arr = JSONArray(f.readText())
+            for (i in 0 until arr.length()) {
+                val o = arr.getJSONObject(i)
+                val id = o.getInt("id")
+                val course = Course(
+                    o.getString("name"),
+                    o.optString("description"),
+                    id,
+                    o.getInt("color")
+                )
+                val events = o.getJSONArray("events")
+
+                if (events != null) {
+                    for (j in 0 until events.length()) {
+                        val e = events.getJSONObject(j)
+                        course.events.add(
+                            Event(
+                                e.getString("name"),
+                                LocalDate.parse(e.getString("date")),
+                                LocalTime.parse(e.getString("time")),
+                                id
+                            )
+                        )
+                    }
+                }
+                courses.add(course)
+            }
+        }
+        loaded = true
+    }
+
+    fun save() {
+        val arr = JSONArray()
+        courses.forEach { c ->
+            val events = JSONArray()
+            c.events.forEach { e ->
+                events.put(
+                    JSONObject()
+                        .put("name", e.name)
+                        .put("date", e.date.toString())
+                        .put("time", e.time.toString())
+                )
+            }
+            arr.put(
+                JSONObject()
+                    .put("name", c.name)
+                    .put("description", c.description)
+                    .put("id", c.id)
+                    .put("color", c.color)
+                    .put("events", events)
+            )
+        }
+        file?.writeText(arr.toString())
+    }
+
+    fun nextId(): Int{
+        val maxId:Int? = courses.maxOfOrNull { it.id }
+        if (maxId == null)
+            return 0
+        return maxId+1
+    }
+
+    fun getCourse(id: Int): Course?{
+        return courses.firstOrNull { it.id == id }
+    }
+
+    fun add(course: Course) {
+        courses.add(course)
+        save()
+    }
+
+    fun remove(course: Course) {
+        courses.remove(course)
+        save()
+    }
+
+    fun addEvent(course: Course, event: Event) {
+        course.events.add(event)
+        save()
+    }
+
+    fun removeEvent(course: Course, event: Event) {
+        course.events.remove(event)
+        save()
+    }
+
+    fun eventsForDate(date: LocalDate?): List<Event> =
+        courses.flatMap { it.events }.filter { it.date == date }.sortedBy { it.time }
+
+    fun eventsByDate(): Map<LocalDate, List<Event>> =
+        courses.flatMap { it.events }.sortedBy { it.time }.groupBy { it.date }
+}

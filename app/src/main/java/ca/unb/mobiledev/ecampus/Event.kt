@@ -3,19 +3,9 @@ package ca.unb.mobiledev.ecampus
 import java.time.LocalDate
 import java.time.LocalTime
 
-class Event
-    (var name: String?, var date: LocalDate?, var time: LocalTime?) {
-    companion object {
-        var eventsList: ArrayList<Event> = ArrayList<Event>()
-
-        fun eventsForDate(date: LocalDate?): ArrayList<Event?> {
-            val events = ArrayList<Event?>()
-
-            for (event in eventsList) {
-                if (event.date == date) events.add(event)
-            }
-
-            return events
-        }
-    }
-}
+data class Event(
+    val name: String,
+    val date: LocalDate,
+    val time: LocalTime,
+    val courseId: Int
+)

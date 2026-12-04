@@ -96,8 +96,7 @@ class CalendarWeeklyActivity : AppCompatActivity(), OnItemListener {
     }
 
     private fun setEventAdapter() {
-        val dailyEvents: ArrayList<Event?> = Event.eventsForDate(CalendarUtils.selectedDate)
-        val eventAdapter = EventAdapter(applicationContext, dailyEvents)
+        val eventAdapter = EventAdapter(applicationContext, ArrayList(CourseRepository.eventsForDate(CalendarUtils.selectedDate)))
         eventListView.setAdapter(eventAdapter)
     }
 

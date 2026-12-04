@@ -54,7 +54,7 @@ class CalendarDailyActivity : AppCompatActivity() {
     private fun refresh() {
         val date = CalendarUtils.selectedDate
         dateText.text = CalendarUtils.formattedDate(date)
-        val events = Event.eventsForDate(date)
+        val events = ArrayList(CourseRepository.eventsForDate(date))
         eventListView.adapter = EventAdapter(applicationContext, events)
     }
 

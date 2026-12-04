@@ -1,6 +1,7 @@
 package ca.unb.mobiledev.ecampus
 
 import android.view.View
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import ca.unb.mobiledev.ecampus.CalendarAdapter.OnItemListener
@@ -15,10 +16,12 @@ class CalendarViewHolder(
     private val days: ArrayList<LocalDate>
     val parentView: View?
     val dayOfMonth: TextView?
+    val eventContainer: LinearLayout?
 
     init {
-        parentView = itemView.findViewById<View?>(R.id.parentView)
-        dayOfMonth = itemView.findViewById<TextView?>(R.id.cellDayText)
+        parentView = itemView.findViewById(R.id.parentView)
+        dayOfMonth = itemView.findViewById(R.id.cellDayText)
+        eventContainer = itemView.findViewById(R.id.eventContainer)
         itemView.setOnClickListener(this)
         this.days = days
     }
