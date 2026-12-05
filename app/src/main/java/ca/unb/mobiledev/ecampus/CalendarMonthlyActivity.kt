@@ -26,6 +26,7 @@ class CalendarMonthlyActivity : AppCompatActivity(), CalendarAdapter.OnItemListe
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_calendar_monthly)
+
         val tBar = findViewById<View>(R.id.topBar)
         ViewCompat.setOnApplyWindowInsetsListener(tBar as View) { view, insets ->
             val bars = insets.getInsets(
@@ -43,9 +44,9 @@ class CalendarMonthlyActivity : AppCompatActivity(), CalendarAdapter.OnItemListe
             insets
         }
 
+
         monthYearText = findViewById(R.id.monthYearTV)
         monthPager = findViewById(R.id.monthPager)
-
         pagerAdapter = MonthPagerAdapter(CalendarUtils.selectedDate, this)
         monthPager.adapter = pagerAdapter
         monthPager.setCurrentItem(MonthPagerAdapter.centerPage, false)
@@ -55,7 +56,9 @@ class CalendarMonthlyActivity : AppCompatActivity(), CalendarAdapter.OnItemListe
             override fun onPageSelected(position: Int) {
                 val month = pagerAdapter.monthForPosition(position)
                 monthYearText.text = monthYearFromDate(month)
-                CalendarUtils.selectedDate = month.withDayOfMonth(CalendarUtils.selectedDate.dayOfMonth)
+                CalendarUtils.selectedDate = month.withDayOfMonth(
+                    minOf(CalendarUtils.selectedDate.dayOfMonth, month.lengthOfMonth())
+                )
 
                 monthPager.post { pagerAdapter.notifyItemChanged(position) }
             }
@@ -70,12 +73,12 @@ class CalendarMonthlyActivity : AppCompatActivity(), CalendarAdapter.OnItemListe
     override fun onItemClick(position: Int, date: LocalDate?) {
         if (date == null) return
         CalendarUtils.selectedDate = date
-        val target = pagerAdapter.positionForMonth(date)
-        if (target != monthPager.currentItem) {
-            monthPager.setCurrentItem(target, true)
-        } else {
-            pagerAdapter.notifyItemChanged(target)
-        }
+        startActivity(Intent(this, EditEventActivity::class.java))
+    }
+
+    override fun onResume() {
+        super.onResume()
+        pagerAdapter.notifyDataSetChanged()
     }
 
     fun toCourse() {

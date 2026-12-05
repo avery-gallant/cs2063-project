@@ -5,18 +5,20 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.ImageButton
-import android.widget.ListView
+import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.doOnLayout
 import androidx.core.view.updatePadding
-import ca.unb.mobiledev.ecampus.adapters.EventAdapter
 
 class CalendarDailyActivity : AppCompatActivity() {
     private lateinit var dateText: TextView
-    private lateinit var eventListView: ListView
+    private lateinit var timeScroll: ScrollView
+    private lateinit var timeGrid: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,9 +43,14 @@ class CalendarDailyActivity : AppCompatActivity() {
             toCourse()
         }
         dateText = findViewById(R.id.dateTV)
-        eventListView = findViewById(R.id.eventListView)
+        timeScroll = findViewById(R.id.timeScroll)
+        timeGrid = findViewById(R.id.timeGrid)
+
         findViewById<ImageButton>(R.id.menuButton).setOnClickListener {
             CalendarViewMenu.show(this, it, 2)
+        }
+        timeScroll.doOnLayout {
+            timeScroll.scrollTo(0, TimeGrid.yForHour(this@CalendarDailyActivity, 7))
         }
     }
 
@@ -55,13 +62,9 @@ class CalendarDailyActivity : AppCompatActivity() {
     private fun refresh() {
         val date = CalendarUtils.selectedDate
         dateText.text = CalendarUtils.formattedDate(date)
-        val events = ArrayList(CourseRepository.eventsForDate(date))
-        eventListView.adapter = EventAdapter(applicationContext, events)
+        TimeGrid.fillGrid(timeGrid, listOf(date), showTimes = true)
     }
 
-    fun newEventAction(view: View?) {
-        startActivity(Intent(this, EditEventActivity::class.java))
-    }
     fun toCourse() {
         val intent = Intent(this@CalendarDailyActivity, CourseListActivity::class.java)
         startActivity(intent)

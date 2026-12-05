@@ -64,6 +64,22 @@
         android:textAlignment="center"
         android:textColor="@color/black"/>
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="20dp"
+        android:text="Duration"
+        android:textSize="20sp"
+        android:textColor="@color/black"/>
+
+    <Spinner
+        android:id="@+id/durationSpinner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:minWidth="200dp"/>
+
     <Button
         android:layout_marginTop="20dp"
         android:layout_width="wrap_content"

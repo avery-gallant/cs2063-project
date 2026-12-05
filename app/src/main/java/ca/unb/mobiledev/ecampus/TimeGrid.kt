@@ -2,7 +2,6 @@ package ca.unb.mobiledev.ecampus
 
 import android.content.Context
 import android.graphics.Color
-import android.graphics.Typeface
 import android.text.TextUtils
 import android.view.Gravity
 import android.view.View
@@ -46,44 +45,15 @@ object TimeGrid {
         val ctx = grid.context
         val totalHeight = dp(ctx, 80 * 24)
 
-        grid.addView(buildLabelColumn(ctx), LinearLayout.LayoutParams(dp(ctx, 48), totalHeight))
-
         for (day in days) {
             val column = buildDayColumn(ctx, day, showTimes)
             grid.addView(column, LinearLayout.LayoutParams(0, totalHeight, 1f))
         }
     }
 
-
-    private fun buildLabelColumn(ctx: Context): FrameLayout {
-        val column = FrameLayout(ctx)
-        for (hour in 0 until 24) {
-            val tv = TextView(ctx)
-            tv.text = when {
-                hour == 0 -> "12 AM"
-                hour < 12 -> "$hour AM"
-                hour == 12 -> "12 PM"
-                else -> "${hour - 12} PM"
-            }
-            tv.textSize = 10f
-            tv.setTextColor(Color.GRAY)
-            tv.gravity = Gravity.END
-            tv.setPadding(0, 0, dp(ctx, 4), 0)
-
-            val params = FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-            )
-            params.topMargin = dp(ctx, 80 * hour)
-            column.addView(tv, params)
-        }
-        return column
-    }
-
     private fun buildDayColumn(ctx: Context, day: LocalDate, showTimes: Boolean): FrameLayout {
         val column = FrameLayout(ctx)
 
-        // a line every half hour (darker on the hour, lighter on the half hour)
         val lineThickness = maxOf(1, dp(ctx, 1))
         for (i in 0 until 48) {
             val line = View(ctx)
@@ -93,37 +63,29 @@ object TimeGrid {
             column.addView(line, params)
         }
 
-        // thin vertical line on the left edge of the column
         val divider = View(ctx)
         divider.setBackgroundColor(Color.LTGRAY)
         column.addView(divider, FrameLayout.LayoutParams(lineThickness, ViewGroup.LayoutParams.MATCH_PARENT))
 
-        // Events. We need the column's width in pixels, which only exists once the
-        // column has been laid out on screen, so we wait for that with doOnLayout.
         val placed = placeEvents(CourseRepository.eventsForDate(day))
         column.doOnLayout {
-            addEventBoxes(column, placed, showTimes)
+            column.post { addEventBoxes(column, placed, showTimes) }
         }
         return column
     }
 
-
     private class Placed(val event: Event, val start: Int, val end: Int) {
-        var lane = 0        // 0 = leftmost
-        var laneCount = 1   // how many lanes the group of overlapping events needs
+        var lane = 0
+        var laneCount = 1
     }
 
-    /**
-     * Works out side-by-side lanes for events that overlap in time.
-     * e.g. two events at the same time each get half the column width.
-     */
     private fun placeEvents(events: List<Event>): List<Placed> {
         val sorted = events.map {
             val start = it.time.hour * 60 + it.time.minute
             Placed(it, start, minOf(start + it.durationMinutes, 24 * 60))
         }.sortedBy { it.start }
 
-        var group = mutableListOf<Placed>()   // events that overlap each other
+        var group = mutableListOf<Placed>()
         var groupEnd = 0
 
         fun finishGroup() {
@@ -133,12 +95,12 @@ object TimeGrid {
         }
 
         for (p in sorted) {
-            // starts after everything in the group has ended -> start a fresh group
+
             if (group.isNotEmpty() && p.start >= groupEnd) {
                 finishGroup()
                 groupEnd = 0
             }
-            // use the first lane that isn't busy at this event's start time
+
             var lane = 0
             while (group.any { it.lane == lane && it.end > p.start }) lane++
             p.lane = lane

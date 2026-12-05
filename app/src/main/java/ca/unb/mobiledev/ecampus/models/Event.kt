@@ -7,5 +7,6 @@ data class Event(
     val name: String,
     val date: LocalDate,
     val time: LocalTime,
-    val courseId: Int
+    val courseId: Int,
+    val durationMinutes: Int = 60
 )

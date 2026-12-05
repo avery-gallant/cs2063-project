@@ -20,6 +20,8 @@ class EditEventActivity : AppCompatActivity() {
     private lateinit var eventDateTV: TextView
     private lateinit var eventTimeTV: TextView
     private lateinit var courseSpinner: Spinner
+    private lateinit var durationSpinner: Spinner
+    private val durationOptions = listOf(30, 60, 90, 120, 150, 180, 240)
 
     private var date: LocalDate = CalendarUtils.selectedDate
     private var time: LocalTime = LocalTime.now().withSecond(0).withNano(0)
@@ -40,15 +42,23 @@ class EditEventActivity : AppCompatActivity() {
         eventDateTV = findViewById(R.id.eventDateTV)
         eventTimeTV = findViewById(R.id.eventTimeTV)
         courseSpinner = findViewById(R.id.courseSpinner)
+        durationSpinner = findViewById(R.id.durationSpinner)
 
-        // Course picker, pre-selected when launched from a course's detail screen.
         courseSpinner.adapter = ArrayAdapter(
             this, android.R.layout.simple_spinner_dropdown_item, courses.map { it.name }
         )
         val preselected = courses.indexOfFirst { it.id == intent.getIntExtra("courseId", -1) }
         courseSpinner.setSelection(preselected.coerceAtLeast(0))
 
-        // Tap the date / time labels to change them.
+        durationSpinner.adapter = ArrayAdapter(
+            this, android.R.layout.simple_spinner_dropdown_item, durationOptions.map {
+                val h = it / 60
+                val m = it % 60
+                "$h hr $m min"
+            }
+        )
+        durationSpinner.setSelection(durationOptions.indexOf(60))
+
         eventDateTV.paintFlags = eventDateTV.paintFlags or Paint.UNDERLINE_TEXT_FLAG
         eventTimeTV.paintFlags = eventTimeTV.paintFlags or Paint.UNDERLINE_TEXT_FLAG
         eventDateTV.setOnClickListener {
@@ -80,7 +90,8 @@ class EditEventActivity : AppCompatActivity() {
             return
         }
         val course = CourseRepository.courses[courseSpinner.selectedItemPosition]
-        CourseRepository.addEvent(course, Event(name, date, time, course.id))
+        val duration = durationOptions[durationSpinner.selectedItemPosition]
+        CourseRepository.addEvent(course, Event(name, date, time, course.id, duration))
         finish()
     }
 }

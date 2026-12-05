@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="48dp"
+    android:layout_height="1920dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:text="12 AM"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        app:layout_constraintTop_toTopOf="parent"
+        android:id="@+id/am12"/>
+
+    <TextView
+
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:text="1 AM"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:id="@+id/am1"
+        app:layout_constraintTop_toBottomOf="@id/am12"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="2 AM"
+        android:id="@+id/am2"
+        app:layout_constraintTop_toBottomOf="@id/am1"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="3 AM"
+        android:id="@+id/am3"
+        app:layout_constraintTop_toBottomOf="@id/am2"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="4 AM"
+        android:id="@+id/am4"
+        app:layout_constraintTop_toBottomOf="@id/am3"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="5 AM"
+        android:id="@+id/am5"
+        app:layout_constraintTop_toBottomOf="@id/am4"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="6 AM"
+        android:id="@+id/am6"
+        app:layout_constraintTop_toBottomOf="@id/am5"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="7 AM"
+        android:id="@+id/am7"
+        app:layout_constraintTop_toBottomOf="@id/am6"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="8 AM"
+        android:id="@+id/am8"
+        app:layout_constraintTop_toBottomOf="@id/am7"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="9 AM"
+        android:id="@+id/am9"
+        app:layout_constraintTop_toBottomOf="@id/am8"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="10 AM"
+        android:id="@+id/am10"
+        app:layout_constraintTop_toBottomOf="@id/am9"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="11 AM"
+        android:id="@+id/am11"
+        app:layout_constraintTop_toBottomOf="@id/am10"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="12 PM"
+        android:id="@+id/pm12"
+        app:layout_constraintTop_toBottomOf="@id/am11"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="1 PM"
+        android:id="@+id/pm1"
+        app:layout_constraintTop_toBottomOf="@id/pm12"/>
+
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="2 PM"
+        android:id="@+id/pm2"
+        app:layout_constraintTop_toBottomOf="@id/pm1"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="3 PM"
+        android:id="@+id/pm3"
+        app:layout_constraintTop_toBottomOf="@id/pm2"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="4 PM"
+        android:id="@+id/pm4"
+        app:layout_constraintTop_toBottomOf="@id/pm3"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="5 PM"
+        android:id="@+id/pm5"
+        app:layout_constraintTop_toBottomOf="@id/pm4"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="6 PM"
+        android:id="@+id/pm6"
+        app:layout_constraintTop_toBottomOf="@id/pm5"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="7 PM"
+        android:id="@+id/pm7"
+        app:layout_constraintTop_toBottomOf="@id/pm6"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="8 PM"
+        android:id="@+id/pm8"
+        app:layout_constraintTop_toBottomOf="@id/pm7"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="9 PM"
+        android:id="@+id/pm9"
+        app:layout_constraintTop_toBottomOf="@id/pm8"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="10 PM"
+        android:id="@+id/pm10"
+        app:layout_constraintTop_toBottomOf="@id/pm9"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="15dp"
+        android:gravity="end"
+        android:paddingEnd="4dp"
+        android:textColor="@color/gray"
+        android:textSize="10sp"
+        android:layout_marginTop="65dp"
+        android:text="11 PM"
+        android:id="@+id/pm11"
+        app:layout_constraintTop_toBottomOf="@id/pm10"/>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

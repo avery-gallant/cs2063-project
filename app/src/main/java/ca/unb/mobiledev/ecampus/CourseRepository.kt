@@ -40,7 +40,8 @@ object CourseRepository {
                                 e.getString("name"),
                                 LocalDate.parse(e.getString("date")),
                                 LocalTime.parse(e.getString("time")),
-                                id
+                                id,
+                                e.getInt("duration")
                             )
                         )
                     }
@@ -61,6 +62,7 @@ object CourseRepository {
                         .put("name", e.name)
                         .put("date", e.date.toString())
                         .put("time", e.time.toString())
+                        .put("duration", e.durationMinutes)
                 )
             }
             arr.put(
@@ -83,6 +85,7 @@ object CourseRepository {
                     JSONObject()
                         .put("date", e.date.toString())
                         .put("time", e.time.toString())
+                        .put("duration", e.durationMinutes)
                 )
             }
             arr.put(JSONObject().put("color",c.color).put("events",events))

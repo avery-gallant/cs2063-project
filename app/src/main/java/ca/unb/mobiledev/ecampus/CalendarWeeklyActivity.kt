@@ -1,31 +1,27 @@
 package ca.unb.mobiledev.ecampus
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.ImageButton
-import android.widget.ListView
+import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.doOnLayout
 import androidx.core.view.updatePadding
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import ca.unb.mobiledev.ecampus.adapters.CalendarAdapter.OnItemListener
 import ca.unb.mobiledev.ecampus.CalendarUtils.daysInWeekArray
 import ca.unb.mobiledev.ecampus.CalendarUtils.monthYearFromDate
-import ca.unb.mobiledev.ecampus.adapters.CalendarAdapter
-import ca.unb.mobiledev.ecampus.adapters.EventAdapter
-import java.time.LocalDate
-import kotlin.jvm.java
 
-class CalendarWeeklyActivity : AppCompatActivity(), OnItemListener {
-    lateinit var monthYearText: TextView
-    lateinit var calendarRecyclerView: RecyclerView
-    lateinit var eventListView: ListView
+class CalendarWeeklyActivity : AppCompatActivity() {
+    private lateinit var monthYearText: TextView
+    private lateinit var dayHeader: LinearLayout
+    private lateinit var timeScroll: ScrollView
+    private lateinit var timeGrid: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,69 +45,45 @@ class CalendarWeeklyActivity : AppCompatActivity(), OnItemListener {
         navBar.findViewById<Button>(R.id.calcNav).setOnClickListener {
             toCourse()
         }
-        initWidgets()
-        setWeekView()
-        findViewById< ImageButton>(R.id.menuButton).setOnClickListener {
+
+        monthYearText = findViewById(R.id.monthYearTV)
+        dayHeader = findViewById(R.id.dayHeader)
+        timeScroll = findViewById(R.id.timeScroll)
+        timeGrid = findViewById(R.id.timeGrid)
+
+        findViewById<ImageButton>(R.id.menuButton).setOnClickListener {
             CalendarViewMenu.show(this, it, 1)
         }
-    }
 
-    private fun initWidgets() {
-        calendarRecyclerView = findViewById(R.id.calendarRecyclerView)
-        monthYearText = findViewById(R.id.monthYearTV)
-        eventListView = findViewById(R.id.eventListView)
-    }
-
-    private fun setWeekView() {
-        monthYearText.text = monthYearFromDate(CalendarUtils.selectedDate)
-        val days: ArrayList<LocalDate> = daysInWeekArray(CalendarUtils.selectedDate)
-
-        val calendarAdapter = CalendarAdapter(days, this)
-        val layoutManager: RecyclerView.LayoutManager =
-            GridLayoutManager(applicationContext, 7)
-        calendarRecyclerView.setLayoutManager(layoutManager)
-        calendarRecyclerView.setAdapter(calendarAdapter)
-        setEventAdapter()
-    }
-
-
-    fun previousWeekAction(view: View?) {
-        CalendarUtils.selectedDate = CalendarUtils.selectedDate.minusWeeks(1)
-        setWeekView()
-    }
-
-    fun nextWeekAction(view: View?) {
-        CalendarUtils.selectedDate = CalendarUtils.selectedDate.plusWeeks(1)
-        setWeekView()
-    }
-
-    override fun onItemClick(position: Int, date: LocalDate?) {
-        if (date !=null) {
-            CalendarUtils.selectedDate = date
-            setWeekView()
+        timeScroll.doOnLayout {
+            timeScroll.scrollTo(0, TimeGrid.yForHour(this@CalendarWeeklyActivity, 7))
         }
     }
 
     override fun onResume() {
         super.onResume()
-        setEventAdapter()
+        refresh()
     }
 
-    private fun setEventAdapter() {
-        val eventAdapter = EventAdapter(
-            applicationContext,
-            ArrayList(CourseRepository.eventsForDate(CalendarUtils.selectedDate))
-        )
-        eventListView.setAdapter(eventAdapter)
+    private fun refresh() {
+        monthYearText.text = monthYearFromDate(CalendarUtils.selectedDate)
+        val days = daysInWeekArray(CalendarUtils.selectedDate)
+        TimeGrid.fillHeader(dayHeader, days)
+        TimeGrid.fillGrid(timeGrid, days, showTimes = false)
     }
 
-    fun newEventAction(view: View?) {
-        startActivity(Intent(this, EditEventActivity::class.java))
+    fun previousWeekAction(view: View?) {
+        CalendarUtils.selectedDate = CalendarUtils.selectedDate.minusWeeks(1)
+        refresh()
     }
+
+    fun nextWeekAction(view: View?) {
+        CalendarUtils.selectedDate = CalendarUtils.selectedDate.plusWeeks(1)
+        refresh()
+    }
+
     fun toCourse() {
         val intent = Intent(this@CalendarWeeklyActivity, CourseListActivity::class.java)
         startActivity(intent)
     }
-
-
 }
