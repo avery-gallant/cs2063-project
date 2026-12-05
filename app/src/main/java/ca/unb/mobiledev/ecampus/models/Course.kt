@@ -1,4 +1,4 @@
-package ca.unb.mobiledev.ecampus
+package ca.unb.mobiledev.ecampus.models
 
 data class Course(
     val name: String,

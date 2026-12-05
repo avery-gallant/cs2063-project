@@ -1,7 +1,8 @@
 package ca.unb.mobiledev.ecampus
 
 import android.content.Context
-import android.graphics.Color
+import ca.unb.mobiledev.ecampus.models.Course
+import ca.unb.mobiledev.ecampus.models.Event
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -72,6 +73,23 @@ object CourseRepository {
             )
         }
         file?.writeText(arr.toString())
+    }
+    fun exportJson(selected: List<Course>): String {
+        val arr = JSONArray()
+        selected.forEach {c ->
+            val events = JSONArray()
+            c.events.forEach { e ->
+                events.put(
+                    JSONObject()
+                        .put("date", e.date.toString())
+                        .put("time", e.time.toString())
+                )
+            }
+            arr.put(JSONObject().put("color",c.color).put("events",events))
+        }
+        return JSONObject()
+            .put("calendar", arr)
+            .toString(2)
     }
 
     fun nextId(): Int{

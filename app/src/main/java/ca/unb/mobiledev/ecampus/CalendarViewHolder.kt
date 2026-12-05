@@ -4,7 +4,7 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import ca.unb.mobiledev.ecampus.CalendarAdapter.OnItemListener
+import ca.unb.mobiledev.ecampus.adapters.CalendarAdapter.OnItemListener
 import java.time.LocalDate
 
 

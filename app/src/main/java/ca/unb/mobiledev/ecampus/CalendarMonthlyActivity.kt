@@ -2,28 +2,20 @@ package ca.unb.mobiledev.ecampus
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import ca.unb.mobiledev.ecampus.CalendarUtils.daysInMonthArray
 import ca.unb.mobiledev.ecampus.CalendarUtils.monthYearFromDate
 import java.time.LocalDate
 import kotlin.jvm.java
-import android.view.GestureDetector
-import android.view.MotionEvent
 import android.widget.ImageButton
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.viewpager2.widget.ViewPager2
-import java.time.YearMonth
-
-import java.time.temporal.ChronoUnit
-import kotlin.math.abs
+import ca.unb.mobiledev.ecampus.adapters.CalendarAdapter
+import ca.unb.mobiledev.ecampus.adapters.MonthPagerAdapter
 
 
 class CalendarMonthlyActivity : AppCompatActivity(), CalendarAdapter.OnItemListener {
@@ -71,7 +63,7 @@ class CalendarMonthlyActivity : AppCompatActivity(), CalendarAdapter.OnItemListe
 
         navBar.findViewById<Button>(R.id.calcNav).setOnClickListener { toCourse() }
         findViewById<ImageButton>(R.id.menuButton).setOnClickListener {
-            CalendarViewMenu.show(this, it, CalendarViewMenu.MONTH)
+            CalendarViewMenu.show(this, it, 0)
         }
     }
 

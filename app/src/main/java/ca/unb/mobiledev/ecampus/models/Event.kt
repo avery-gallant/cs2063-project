@@ -1,4 +1,4 @@
-package ca.unb.mobiledev.ecampus
+package ca.unb.mobiledev.ecampus.models
 
 import java.time.LocalDate
 import java.time.LocalTime

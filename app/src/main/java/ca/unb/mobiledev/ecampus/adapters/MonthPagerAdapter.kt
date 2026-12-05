@@ -1,12 +1,10 @@
-package ca.unb.mobiledev.ecampus
+package ca.unb.mobiledev.ecampus.adapters
 
-import android.util.Log
 import android.view.ViewGroup
-import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import ca.unb.mobiledev.ecampus.CalendarUtils
 import java.time.LocalDate
-
 import java.time.temporal.ChronoUnit
 
 class MonthPagerAdapter(
@@ -31,7 +29,10 @@ class MonthPagerAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PageViewHolder {
         val grid = RecyclerView(parent.context).apply {
-            layoutParams = ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT)
+            layoutParams = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
             layoutManager = object : GridLayoutManager(parent.context, 7) {
                 override fun canScrollVertically() = false
             }

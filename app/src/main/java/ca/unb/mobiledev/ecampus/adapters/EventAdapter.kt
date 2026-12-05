@@ -1,4 +1,4 @@
-package ca.unb.mobiledev.ecampus
+package ca.unb.mobiledev.ecampus.adapters
 
 import android.content.Context
 import android.view.LayoutInflater
@@ -7,6 +7,10 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.TextView
 import androidx.core.graphics.ColorUtils
+import ca.unb.mobiledev.ecampus.CalendarUtils
+import ca.unb.mobiledev.ecampus.CourseRepository
+import ca.unb.mobiledev.ecampus.models.Event
+import ca.unb.mobiledev.ecampus.R
 
 class EventAdapter(context: Context, events: MutableList<Event?>) :
     ArrayAdapter<Event?>(context, 0, events) {

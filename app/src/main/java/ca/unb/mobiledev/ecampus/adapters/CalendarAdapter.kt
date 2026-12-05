@@ -1,4 +1,4 @@
-package ca.unb.mobiledev.ecampus
+package ca.unb.mobiledev.ecampus.adapters
 
 import android.graphics.Color
 import android.text.TextUtils
@@ -8,8 +8,12 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import ca.unb.mobiledev.ecampus.CalendarUtils
+import ca.unb.mobiledev.ecampus.CalendarViewHolder
+import ca.unb.mobiledev.ecampus.CourseRepository
+import ca.unb.mobiledev.ecampus.models.Event
+import ca.unb.mobiledev.ecampus.R
 import java.time.LocalDate
-
 
 class CalendarAdapter(
     private val days: ArrayList<LocalDate>,

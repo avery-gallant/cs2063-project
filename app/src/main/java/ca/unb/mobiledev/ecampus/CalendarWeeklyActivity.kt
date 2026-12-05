@@ -14,9 +14,11 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import ca.unb.mobiledev.ecampus.CalendarAdapter.OnItemListener
+import ca.unb.mobiledev.ecampus.adapters.CalendarAdapter.OnItemListener
 import ca.unb.mobiledev.ecampus.CalendarUtils.daysInWeekArray
 import ca.unb.mobiledev.ecampus.CalendarUtils.monthYearFromDate
+import ca.unb.mobiledev.ecampus.adapters.CalendarAdapter
+import ca.unb.mobiledev.ecampus.adapters.EventAdapter
 import java.time.LocalDate
 import kotlin.jvm.java
 
@@ -50,7 +52,7 @@ class CalendarWeeklyActivity : AppCompatActivity(), OnItemListener {
         initWidgets()
         setWeekView()
         findViewById< ImageButton>(R.id.menuButton).setOnClickListener {
-            CalendarViewMenu.show(this, it, CalendarViewMenu.WEEK)
+            CalendarViewMenu.show(this, it, 1)
         }
     }
 
@@ -96,7 +98,10 @@ class CalendarWeeklyActivity : AppCompatActivity(), OnItemListener {
     }
 
     private fun setEventAdapter() {
-        val eventAdapter = EventAdapter(applicationContext, ArrayList(CourseRepository.eventsForDate(CalendarUtils.selectedDate)))
+        val eventAdapter = EventAdapter(
+            applicationContext,
+            ArrayList(CourseRepository.eventsForDate(CalendarUtils.selectedDate))
+        )
         eventListView.setAdapter(eventAdapter)
     }
 

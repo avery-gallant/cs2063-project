@@ -12,6 +12,7 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import ca.unb.mobiledev.ecampus.adapters.EventAdapter
 
 class CalendarDailyActivity : AppCompatActivity() {
     private lateinit var dateText: TextView
@@ -42,7 +43,7 @@ class CalendarDailyActivity : AppCompatActivity() {
         dateText = findViewById(R.id.dateTV)
         eventListView = findViewById(R.id.eventListView)
         findViewById<ImageButton>(R.id.menuButton).setOnClickListener {
-            CalendarViewMenu.show(this, it, CalendarViewMenu.DAY)
+            CalendarViewMenu.show(this, it, 2)
         }
     }
 
