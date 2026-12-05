@@ -14,6 +14,11 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnLayout
 import androidx.core.view.updatePadding
+import android.annotation.SuppressLint
+import android.view.GestureDetector
+import android.view.MotionEvent
+import android.view.ViewConfiguration
+import kotlin.math.abs
 
 class CalendarDailyActivity : AppCompatActivity() {
     private lateinit var dateText: TextView
@@ -23,6 +28,7 @@ class CalendarDailyActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_calendar_daily)
+        CourseRepository.loadIfNot(this)
         val tBar = findViewById<ConstraintLayout>(R.id.topBar)
         ViewCompat.setOnApplyWindowInsetsListener(tBar as View) { view, insets ->
             val bars = insets.getInsets(
@@ -52,8 +58,37 @@ class CalendarDailyActivity : AppCompatActivity() {
         timeScroll.doOnLayout {
             timeScroll.scrollTo(0, TimeGrid.yForHour(this@CalendarDailyActivity, 7))
         }
+
+        val detector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onDown(e: MotionEvent) = true
+
+            override fun onFling(
+                e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float
+            ): Boolean {
+                if (e1 == null) return false
+                val dx = e2.x - e1.x
+                val dy = e2.y - e1.y
+                if (abs(dx) > abs(dy) && abs(dx) > 100 && abs(velocityX) > 100) {
+                    if (dx < 0) nextDayAction() else previousDayAction()
+                    return true
+                }
+                return false
+            }
+        })
+
+        timeScroll.setOnTouchListener { _, event -> detector.onTouchEvent(event); false }
+        findViewById<View>(R.id.topBar).setOnTouchListener { _, event -> detector.onTouchEvent(event); true }
+
+    }
+    private fun previousDayAction() {
+        CalendarUtils.selectedDate = CalendarUtils.selectedDate.minusDays(1)
+        refresh()
     }
 
+    private fun nextDayAction() {
+        CalendarUtils.selectedDate = CalendarUtils.selectedDate.plusDays(1)
+        refresh()
+    }
     override fun onResume() {
         super.onResume()
         refresh()

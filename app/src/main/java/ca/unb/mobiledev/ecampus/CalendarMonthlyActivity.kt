@@ -26,7 +26,7 @@ class CalendarMonthlyActivity : AppCompatActivity(), CalendarAdapter.OnItemListe
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_calendar_monthly)
-
+        CourseRepository.loadIfNot(this)
         val tBar = findViewById<View>(R.id.topBar)
         ViewCompat.setOnApplyWindowInsetsListener(tBar as View) { view, insets ->
             val bars = insets.getInsets(

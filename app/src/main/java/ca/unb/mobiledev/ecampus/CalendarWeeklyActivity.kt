@@ -16,6 +16,11 @@ import androidx.core.view.doOnLayout
 import androidx.core.view.updatePadding
 import ca.unb.mobiledev.ecampus.CalendarUtils.daysInWeekArray
 import ca.unb.mobiledev.ecampus.CalendarUtils.monthYearFromDate
+import android.annotation.SuppressLint
+import android.view.GestureDetector
+import android.view.MotionEvent
+import android.view.ViewConfiguration
+import kotlin.math.abs
 
 class CalendarWeeklyActivity : AppCompatActivity() {
     private lateinit var monthYearText: TextView
@@ -26,6 +31,7 @@ class CalendarWeeklyActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_calendar_weekly)
+        CourseRepository.loadIfNot(this)
         val tBar = findViewById<ConstraintLayout>(R.id.topBar)
         ViewCompat.setOnApplyWindowInsetsListener(tBar as View) { view, insets ->
             val bars = insets.getInsets(
@@ -58,6 +64,27 @@ class CalendarWeeklyActivity : AppCompatActivity() {
         timeScroll.doOnLayout {
             timeScroll.scrollTo(0, TimeGrid.yForHour(this@CalendarWeeklyActivity, 7))
         }
+
+        val detector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onDown(e: MotionEvent) = true
+
+            override fun onFling(
+                e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float
+            ): Boolean {
+                if (e1 == null) return false
+                val dx = e2.x - e1.x
+                val dy = e2.y - e1.y
+                if (abs(dx) > abs(dy) && abs(dx) > 100 && abs(velocityX) > 100) {
+                    if (dx < 0) nextWeekAction() else previousWeekAction()
+                    return true
+                }
+                return false
+            }
+        })
+
+        timeScroll.setOnTouchListener { _, event -> detector.onTouchEvent(event); false }
+        dayHeader.setOnTouchListener { _, event -> detector.onTouchEvent(event); true }
+
     }
 
     override fun onResume() {
@@ -72,12 +99,12 @@ class CalendarWeeklyActivity : AppCompatActivity() {
         TimeGrid.fillGrid(timeGrid, days, showTimes = false)
     }
 
-    fun previousWeekAction(view: View?) {
+    fun previousWeekAction() {
         CalendarUtils.selectedDate = CalendarUtils.selectedDate.minusWeeks(1)
         refresh()
     }
 
-    fun nextWeekAction(view: View?) {
+    fun nextWeekAction() {
         CalendarUtils.selectedDate = CalendarUtils.selectedDate.plusWeeks(1)
         refresh()
     }
