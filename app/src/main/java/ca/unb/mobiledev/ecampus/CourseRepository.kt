@@ -94,6 +94,27 @@ object CourseRepository {
             .put("calendar", arr)
             .toString(2)
     }
+    var importedCalendar: List<Event> = emptyList()
+    fun importCalendar(json: String) {
+        val result = mutableListOf<Event>()
+        val calendar = JSONObject(json).getJSONArray("calendar")
+        for (i in 0 until calendar.length()) {
+            val events = calendar.getJSONObject(i).getJSONArray("events")
+            for (j in 0 until events.length()) {
+                val e = events.getJSONObject(j)
+                result.add(
+                    Event(
+                        "Busy",
+                        LocalDate.parse(e.getString("date")),
+                        LocalTime.parse(e.getString("time")),
+                        -1,
+                        e.getInt("duration")
+                    )
+                )
+            }
+        }
+        importedCalendar = result
+    }
 
     fun nextId(): Int{
         val maxId:Int? = courses.maxOfOrNull { it.id }

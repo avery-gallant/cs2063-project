@@ -19,6 +19,8 @@ import java.util.Locale
 object TimeGrid {
     private val timeFormat = DateTimeFormatter.ofPattern("h:mm a")
 
+    private const val DAY_START_HOUR = 8
+    private const val DAY_END_HOUR = 22
     fun dp(context: Context, value: Int): Int =
         (value * context.resources.displayMetrics.density).toInt()
 
@@ -40,19 +42,35 @@ object TimeGrid {
         }
     }
 
-    fun fillGrid(grid: LinearLayout, days: List<LocalDate>, showTimes: Boolean) {
+    fun fillGrid(
+        grid: LinearLayout,
+        days: List<LocalDate>,
+        showTimes: Boolean,
+        theirEvents: List<Event>? = null
+    ) {
         grid.removeAllViews()
         val ctx = grid.context
         val totalHeight = dp(ctx, 80 * 24)
 
         for (day in days) {
-            val column = buildDayColumn(ctx, day, showTimes)
+            val theirsToday = theirEvents?.filter { it.date == day }
+            val column = buildDayColumn(ctx, day, showTimes, theirsToday)
             grid.addView(column, LinearLayout.LayoutParams(0, totalHeight, 1f))
         }
     }
 
-    private fun buildDayColumn(ctx: Context, day: LocalDate, showTimes: Boolean): FrameLayout {
+    private fun buildDayColumn(
+        ctx: Context,
+        day: LocalDate,
+        showTimes: Boolean,
+        importedEvents: List<Event>?
+    ): FrameLayout {
         val column = FrameLayout(ctx)
+        val myEvents = CourseRepository.eventsForDate(day)
+
+        if (importedEvents != null) {
+            addFreeBands(column, findFreeSlots(myEvents + importedEvents))
+        }
 
         val lineThickness = maxOf(1, dp(ctx, 1))
         for (i in 0 until 48) {
@@ -67,11 +85,50 @@ object TimeGrid {
         divider.setBackgroundColor(Color.LTGRAY)
         column.addView(divider, FrameLayout.LayoutParams(lineThickness, ViewGroup.LayoutParams.MATCH_PARENT))
 
-        val placed = placeEvents(CourseRepository.eventsForDate(day))
+        val placed = placeEvents(myEvents + (importedEvents ?: emptyList()))
         column.doOnLayout {
             column.post { addEventBoxes(column, placed, showTimes) }
         }
         return column
+    }
+
+    private fun findFreeSlots(events: List<Event>): List<Pair<Int, Int>> {
+        val busy = BooleanArray(24 * 60)
+        for (e in events) {
+            val start = e.time.hour * 60 + e.time.minute
+            val end = minOf(start + e.durationMinutes, 24 * 60)
+            for (m in start until end) busy[m] = true
+        }
+
+        val slots = mutableListOf<Pair<Int, Int>>()
+        var slotStart = -1
+        val windowEnd = DAY_END_HOUR * 60
+        for (m in DAY_START_HOUR * 60..windowEnd) {
+            val isFree = m < windowEnd && !busy[m]
+            if (isFree && slotStart == -1) {
+                slotStart = m
+            }
+            if (!isFree && slotStart != -1) {
+                if (m - slotStart >= 30) slots.add(Pair(slotStart, m))
+                slotStart = -1
+            }
+        }
+        return slots
+    }
+
+    private fun addFreeBands(column: FrameLayout, slots: List<Pair<Int, Int>>) {
+        val ctx = column.context
+        val pxPerMinute = dp(ctx, 80) / 60f
+        for (slot in slots) {
+            val band = View(ctx)
+            band.setBackgroundColor(Color.argb(90, 76, 175, 80))
+            val params = FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ((slot.second - slot.first) * pxPerMinute).toInt()
+            )
+            params.topMargin = (slot.first * pxPerMinute).toInt()
+            column.addView(band, params)
+        }
     }
 
     private class Placed(val event: Event, val start: Int, val end: Int) {

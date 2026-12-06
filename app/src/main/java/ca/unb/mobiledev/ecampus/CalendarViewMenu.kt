@@ -26,7 +26,8 @@ object CalendarViewMenu {
                 when (item.itemId) {
                     0 -> activity.startActivity(Intent(activity, CalendarMonthlyActivity::class.java))
                     1 -> activity.startActivity(Intent(activity, CalendarWeeklyActivity::class.java))
-                    else -> activity.startActivity(Intent(activity, CalendarDailyActivity::class.java))
+                    2 -> activity.startActivity(Intent(activity, CalendarDailyActivity::class.java))
+                    else -> activity.startActivity(Intent(activity, CalendarCompareActivity::class.java))
                 }
                 activity.finish()
             }
