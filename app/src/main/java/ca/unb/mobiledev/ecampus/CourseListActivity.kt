@@ -151,6 +151,7 @@ class CourseListActivity : AppCompatActivity() {
         )
     }
 
+
     private fun openCourse(course: Course) {
         startActivity(
             Intent(this, CourseDetailActivity::class.java)

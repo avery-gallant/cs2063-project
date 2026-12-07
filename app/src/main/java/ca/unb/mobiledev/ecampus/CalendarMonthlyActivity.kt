@@ -72,8 +72,15 @@ class CalendarMonthlyActivity : AppCompatActivity(), CalendarAdapter.OnItemListe
         }
     }
 
-    // add event for the tapped date
+    // select tapped date
     override fun onItemClick(position: Int, date: LocalDate?) {
+        if (date == null) return
+        CalendarUtils.selectedDate = date
+        pagerAdapter.notifyItemChanged(monthPager.currentItem)
+    }
+
+    // add new event page for long pressed day
+    override fun onItemLongClick(position: Int, date: LocalDate?) {
         if (date == null) return
         CalendarUtils.selectedDate = date
         startActivity(Intent(this, AddEventActivity::class.java))

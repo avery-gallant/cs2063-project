@@ -5,9 +5,12 @@ import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import ca.unb.mobiledev.ecampus.R
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import ca.unb.mobiledev.ecampus.models.Course
 
 class CourseAdapter(
@@ -15,10 +18,20 @@ class CourseAdapter(
     private val onOpen: (Course) -> Unit
 ) : RecyclerView.Adapter<CourseAdapter.VH>() {
 
+    private val dateFormat = DateTimeFormatter.ofPattern("EEE, MMM d")
+    private val dateFormatWithYear = DateTimeFormatter.ofPattern("EEE, MMM d, yyyy")
+    private val timeFormat = DateTimeFormatter.ofPattern("h:mm a")
+
     class VH(view: View) : RecyclerView.ViewHolder(view) {
         val name: TextView = view.findViewById(R.id.courseName)
+        /*val banner: Button = view.findViewById(R.id.courseBanner)
+        val delete: Button = view.findViewById(R.id.courseDelete)
+        val nextName: TextView = view.findViewById(R.id.nextEventName)
+        val nextDate: TextView = view.findViewById(R.id.nextEventDate)
+        val nextTime: TextView = view.findViewById(R.id.nextEventTime)*/
         val subtitle: TextView = view.findViewById(R.id.courseSubtitle)
         val colorDot: View = view.findViewById(R.id.courseColorDot)
+
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
@@ -29,6 +42,29 @@ class CourseAdapter(
     }
 
     override fun onBindViewHolder(holder: VH, position: Int) {
+/*
+        holder.name.text = items[position].name
+
+        // format next upcoming event for this course
+        val next = items[position].getNextEvent()
+        if (next == null) {
+            holder.nextName.text = "No upcoming events"
+            holder.nextDate.visibility = View.GONE
+            holder.nextTime.visibility = View.GONE
+        } else {
+            holder.nextName.text = next.name
+
+            // figured it should only show the year when the event isn't in the current year
+            holder.nextDate.text = next.date.format(
+                if (next.date.year == LocalDate.now().year) dateFormat else dateFormatWithYear
+            )
+            holder.nextTime.text = next.time.format(timeFormat)
+            holder.nextDate.visibility = View.VISIBLE
+            holder.nextTime.visibility = View.VISIBLE
+        }
+        holder.banner.setOnClickListener {
+            onOpen(items[holder.bindingAdapterPosition])
+*/
         val course = items[position]
 
         holder.name.text = course.name

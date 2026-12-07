@@ -25,6 +25,15 @@ object CalendarUtils {
         val formatter = DateTimeFormatter.ofPattern("MMMM yyyy")
         return date.format(formatter)
     }
+    fun formattedDuration(minutes: Int): String {
+        val h = minutes / 60
+        val m = minutes % 60
+        return when {
+            h == 0 -> "$m min"
+            m == 0 -> "$h hr"
+            else -> "$h hr $m min"
+        }
+    }
 
     // builds array for month grid including leading/trailing days from adjacent months
     fun daysInMonthArray(date: LocalDate): ArrayList<LocalDate> {
