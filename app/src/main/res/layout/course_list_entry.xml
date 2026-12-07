@@ -2,6 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginStart="12dp"
@@ -29,7 +30,44 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.42" />
+        app:layout_constraintGuide_percent="0.25" />
+
+    <TextView
+        android:id="@+id/nextEventTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Next Up:"
+        app:layout_constraintStart_toStartOf="@+id/nameGuideline"
+        app:layout_constraintTop_toBottomOf="@+id/courseName"
+        />
+    <TextView
+        android:id="@+id/nextEventName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        app:layout_constraintStart_toEndOf="@+id/nextEventTitle"
+        app:layout_constraintTop_toBottomOf="@+id/courseName"
+        android:layout_marginStart="10dp"
+        />
+    <TextView
+        android:id="@+id/nextEventDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="date"
+        app:layout_constraintStart_toStartOf="@+id/nameGuideline"
+        app:layout_constraintTop_toBottomOf="@+id/nextEventTitle"
+        android:layout_marginStart="10dp"
+        />
+    <TextView
+        android:id="@+id/nextEventTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="time"
+        app:layout_constraintStart_toEndOf="@+id/nextEventDate"
+        app:layout_constraintTop_toBottomOf="@+id/nextEventTitle"
+        android:layout_marginStart="10dp"
+        />
+
 
     <TextView
         android:id="@+id/courseName"

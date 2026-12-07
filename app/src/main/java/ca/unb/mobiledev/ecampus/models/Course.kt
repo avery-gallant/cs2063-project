@@ -13,7 +13,8 @@ data class Course(
     val events: MutableList<Event> = mutableListOf()
 
     // get earliest event that hasn't started yet, or null. events already in progress count as past
-    fun getNextEvent(now: LocalDateTime = LocalDateTime.now()): Event? =
-        events.sortedWith(compareBy({ it.date }, { it.time }))
+    fun getNextEvent(now: LocalDateTime = LocalDateTime.now()): Event? {
+        return events.sortedWith(compareBy({ it.date }, { it.time }))
             .firstOrNull { !LocalDateTime.of(it.date, it.time).isBefore(now) }
+    }
 }
