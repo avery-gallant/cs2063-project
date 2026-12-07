@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.PopupWindow
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -15,8 +16,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import ca.unb.mobiledev.ecampus.adapters.CourseAdapter
 import ca.unb.mobiledev.ecampus.models.Course
+import ca.unb.mobiledev.ecampus.models.Event
 import com.google.android.material.textfield.TextInputEditText
 
+// courses in list should really show color somewhere
 class CourseListActivity : AppCompatActivity()
 {
     private lateinit var courseAdapter: CourseAdapter
@@ -85,7 +88,7 @@ class CourseListActivity : AppCompatActivity()
                 popup.dismiss()
                 val course = Course(name, "", CourseRepository.nextId(), chosenColor)
                 CourseRepository.add(course)
-                courseAdapter.addFirst(course)
+                courseAdapter.add(course)
                 courseRecycler.scrollToPosition(0)
             }
         }
@@ -97,7 +100,14 @@ class CourseListActivity : AppCompatActivity()
     }
 
     private fun deleteCourse(course: Course) {
-        courseAdapter.remove(course)
-        CourseRepository.remove(course)
+        AlertDialog.Builder(this)
+            .setMessage("Delete \"${course.name}\"?")
+            .setPositiveButton("Delete") { _, _ ->
+                courseAdapter.remove(course)
+                CourseRepository.remove(course)
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
     }
+
 }

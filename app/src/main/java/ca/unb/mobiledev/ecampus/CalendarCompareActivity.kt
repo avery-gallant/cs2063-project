@@ -18,10 +18,11 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnLayout
 import androidx.core.view.updatePadding
 import ca.unb.mobiledev.ecampus.CalendarUtils.daysInWeekArray
-import ca.unb.mobiledev.ecampus.CalendarUtils.monthYearFromDate
+import ca.unb.mobiledev.ecampus.CalendarUtils.formattedMonthYear
 import kotlin.math.abs
 
 
+// cross reference calendar with an imported one. missing ability to exclude own courses from compare. also popup returns on rotate (due to activity relauch?)
 class CalendarCompareActivity : AppCompatActivity() {
     private lateinit var monthYearText: TextView
     private lateinit var dayHeader: LinearLayout
@@ -57,8 +58,6 @@ class CalendarCompareActivity : AppCompatActivity() {
             startActivity(Intent(this, CalendarMonthlyActivity::class.java))
         }
 
-        navBar.findViewById<Button>(R.id.setNav).setOnClickListener { pickFile() }
-
         monthYearText = findViewById(R.id.monthYearTV)
         dayHeader = findViewById(R.id.dayHeader)
         timeScroll = findViewById(R.id.timeScroll)
@@ -72,7 +71,7 @@ class CalendarCompareActivity : AppCompatActivity() {
             timeScroll.scrollTo(0, TimeGrid.yForHour(this@CalendarCompareActivity, 7))
         }
 
-
+        // this could probably be moved to a helper since its reused elsewhere
         val detector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
             override fun onDown(e: MotionEvent) = true
 
@@ -90,7 +89,6 @@ class CalendarCompareActivity : AppCompatActivity() {
             }
         })
         timeScroll.setOnTouchListener { _, event -> detector.onTouchEvent(event); false }
-        dayHeader.setOnTouchListener { _, event -> detector.onTouchEvent(event); true }
 
         pickFile()
     }
@@ -112,14 +110,15 @@ class CalendarCompareActivity : AppCompatActivity() {
         }.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
     }
 
+    // passing importedEvents switches timegrid into compare mode
     private fun refresh() {
-        monthYearText.text = monthYearFromDate(CalendarUtils.selectedDate)
+        monthYearText.text = formattedMonthYear(CalendarUtils.selectedDate)
         val days = daysInWeekArray(CalendarUtils.selectedDate)
         val importedCalendar = CourseRepository.importedCalendar
         TimeGrid.fillHeader(dayHeader, days)
         TimeGrid.fillGrid(
             timeGrid, days, showTimes = false,
-            theirEvents = if (importedCalendar.isEmpty()) null else importedCalendar
+            importedEvents = if (importedCalendar.isEmpty()) null else importedCalendar
         )
     }
 

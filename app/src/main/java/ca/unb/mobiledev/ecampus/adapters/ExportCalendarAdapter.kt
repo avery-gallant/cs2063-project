@@ -10,10 +10,11 @@ import androidx.recyclerview.widget.RecyclerView
 import ca.unb.mobiledev.ecampus.models.Course
 import ca.unb.mobiledev.ecampus.R
 
-class ExportCourseAdapter(
+// for calendar export page
+class ExportCalendarAdapter(
     private val courses: List<Course>,
     private val selectedIds: MutableSet<Int>
-) : RecyclerView.Adapter<ExportCourseAdapter.VH>() {
+) : RecyclerView.Adapter<ExportCalendarAdapter.VH>() {
 
     class VH(view: View) : RecyclerView.ViewHolder(view) {
         val dot: View = view.findViewById(R.id.exportColorDot)
@@ -35,6 +36,7 @@ class ExportCourseAdapter(
             setColor(course.color)
         }
 
+        // listener is cleared before restoring state so recycled rows don't mess with the selection set
         holder.toggle.setOnCheckedChangeListener(null)
         holder.toggle.isChecked = course.id in selectedIds
         holder.toggle.setOnCheckedChangeListener { _, checked ->

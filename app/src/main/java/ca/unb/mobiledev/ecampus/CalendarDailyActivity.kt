@@ -14,12 +14,14 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnLayout
 import androidx.core.view.updatePadding
+// NOTE: SuppressLint and ViewConfiguration imports are unused.
 import android.annotation.SuppressLint
 import android.view.GestureDetector
 import android.view.MotionEvent
 import android.view.ViewConfiguration
 import kotlin.math.abs
 
+// no add-event button, super basic swipe
 class CalendarDailyActivity : AppCompatActivity() {
     private lateinit var dateText: TextView
     private lateinit var timeScroll: ScrollView
@@ -30,6 +32,7 @@ class CalendarDailyActivity : AppCompatActivity() {
         setContentView(R.layout.activity_calendar_daily)
         CourseRepository.loadIfNot(this)
         val tBar = findViewById<ConstraintLayout>(R.id.topBar)
+
         ViewCompat.setOnApplyWindowInsetsListener(tBar as View) { view, insets ->
             val bars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
@@ -77,7 +80,6 @@ class CalendarDailyActivity : AppCompatActivity() {
         })
 
         timeScroll.setOnTouchListener { _, event -> detector.onTouchEvent(event); false }
-        findViewById<View>(R.id.topBar).setOnTouchListener { _, event -> detector.onTouchEvent(event); true }
 
     }
     private fun previousDayAction() {
@@ -94,6 +96,7 @@ class CalendarDailyActivity : AppCompatActivity() {
         refresh()
     }
 
+    // called from resume so changes show up
     private fun refresh() {
         val date = CalendarUtils.selectedDate
         dateText.text = CalendarUtils.formattedDate(date)

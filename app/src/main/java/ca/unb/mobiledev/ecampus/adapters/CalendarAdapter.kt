@@ -14,11 +14,12 @@ import ca.unb.mobiledev.ecampus.CourseRepository
 import ca.unb.mobiledev.ecampus.models.Event
 import ca.unb.mobiledev.ecampus.R
 import java.time.LocalDate
-
+// adapter for calendar grid cells, for month and week layouts
 class CalendarAdapter(
     private val days: ArrayList<LocalDate>,
     private val onItemListener: OnItemListener
 ) : RecyclerView.Adapter<CalendarViewHolder?>() {
+    // get all events if month. week handled elsewhere
     private val eventsByDate: Map<LocalDate, List<Event>> =
         if (days.size > 15) CourseRepository.eventsByDate() else emptyMap()
 
@@ -26,6 +27,7 @@ class CalendarAdapter(
         val inflater = LayoutInflater.from(parent.context)
         val view: View = inflater.inflate(R.layout.calendar_cell, parent, false)
         val layoutParams = view.layoutParams
+        // row height depending on number of rows
         if (days.size > 35)  //month view
             layoutParams.height = (parent.height * 0.166666666).toInt()
         else if (days.size > 15)  //month view
@@ -43,19 +45,20 @@ class CalendarAdapter(
             if (date == CalendarUtils.selectedDate) Color.LTGRAY else Color.TRANSPARENT
         )
         holder.dayOfMonth.setTextColor(
+            // first rows saturday is always in target month
             if (date.month != days[6].month) Color.LTGRAY else Color.BLACK
         )
         holder.eventContainer?.let { bindEvents(it, if (days.size > 15) eventsByDate[date].orEmpty() else emptyList()) }
     }
 
+    // events aren't interactable. also just don't display if more than max. future considerations
     private fun bindEvents(container: LinearLayout, events: List<Event>) {
         container.removeAllViews()
-        val ctx = container.context
-        val d = ctx.resources.displayMetrics.density
-        val maxChips = 3
+        val d = container.context.resources.displayMetrics.density
+        val maxShown = 3
 
-        events.take(maxChips).forEach { event ->
-            container.addView(TextView(ctx).apply {
+        events.take(maxShown).forEach { event ->
+            container.addView(TextView(container.context).apply {
                 text = event.name
                 textSize = 10f
                 setTextColor(Color.WHITE)
@@ -69,15 +72,7 @@ class CalendarAdapter(
                 ).apply { topMargin = (2 * d).toInt() }
             })
         }
-        if (events.size > maxChips) {
-            container.addView(TextView(ctx).apply {
-                text = "+${events.size - maxChips} more"
-                textSize = 10f
-                setTextColor(Color.DKGRAY)
-                maxLines = 1
-                setPadding((3 * d).toInt(), 0, 0, 0)
-            })
-        }
+
     }
 
     override fun getItemCount(): Int {

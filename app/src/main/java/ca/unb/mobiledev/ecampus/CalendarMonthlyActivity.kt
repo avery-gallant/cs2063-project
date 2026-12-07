@@ -6,8 +6,9 @@ import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import ca.unb.mobiledev.ecampus.CalendarUtils.monthYearFromDate
+import ca.unb.mobiledev.ecampus.CalendarUtils.formattedMonthYear
 import java.time.LocalDate
+// NOTE: this kotlin.jvm.java import is unnecessary.
 import kotlin.jvm.java
 import android.widget.ImageButton
 import androidx.core.view.ViewCompat
@@ -50,12 +51,13 @@ class CalendarMonthlyActivity : AppCompatActivity(), CalendarAdapter.OnItemListe
         pagerAdapter = MonthPagerAdapter(CalendarUtils.selectedDate, this)
         monthPager.adapter = pagerAdapter
         monthPager.setCurrentItem(MonthPagerAdapter.centerPage, false)
-        monthYearText.text = monthYearFromDate(CalendarUtils.selectedDate)
+        monthYearText.text = formattedMonthYear(CalendarUtils.selectedDate)
 
+        // on page change make sure selected day is updated nicely
         monthPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 val month = pagerAdapter.monthForPosition(position)
-                monthYearText.text = monthYearFromDate(month)
+                monthYearText.text = formattedMonthYear(month)
                 CalendarUtils.selectedDate = month.withDayOfMonth(
                     minOf(CalendarUtils.selectedDate.dayOfMonth, month.lengthOfMonth())
                 )
@@ -70,10 +72,11 @@ class CalendarMonthlyActivity : AppCompatActivity(), CalendarAdapter.OnItemListe
         }
     }
 
+    // add event for the tapped date
     override fun onItemClick(position: Int, date: LocalDate?) {
         if (date == null) return
         CalendarUtils.selectedDate = date
-        startActivity(Intent(this, EditEventActivity::class.java))
+        startActivity(Intent(this, AddEventActivity::class.java))
     }
 
     override fun onResume() {

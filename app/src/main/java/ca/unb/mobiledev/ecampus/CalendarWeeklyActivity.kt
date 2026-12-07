@@ -15,13 +15,13 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnLayout
 import androidx.core.view.updatePadding
 import ca.unb.mobiledev.ecampus.CalendarUtils.daysInWeekArray
-import ca.unb.mobiledev.ecampus.CalendarUtils.monthYearFromDate
-import android.annotation.SuppressLint
+import ca.unb.mobiledev.ecampus.CalendarUtils.formattedMonthYear
+// NOTE: SuppressLint and ViewConfiguration imports are unused.
 import android.view.GestureDetector
 import android.view.MotionEvent
-import android.view.ViewConfiguration
 import kotlin.math.abs
 
+// need add-event button, events aren't tappable
 class CalendarWeeklyActivity : AppCompatActivity() {
     private lateinit var monthYearText: TextView
     private lateinit var dayHeader: LinearLayout
@@ -65,6 +65,7 @@ class CalendarWeeklyActivity : AppCompatActivity() {
             timeScroll.scrollTo(0, TimeGrid.yForHour(this@CalendarWeeklyActivity, 7))
         }
 
+        // prev/next swipe
         val detector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
             override fun onDown(e: MotionEvent) = true
 
@@ -83,7 +84,6 @@ class CalendarWeeklyActivity : AppCompatActivity() {
         })
 
         timeScroll.setOnTouchListener { _, event -> detector.onTouchEvent(event); false }
-        dayHeader.setOnTouchListener { _, event -> detector.onTouchEvent(event); true }
 
     }
 
@@ -93,7 +93,7 @@ class CalendarWeeklyActivity : AppCompatActivity() {
     }
 
     private fun refresh() {
-        monthYearText.text = monthYearFromDate(CalendarUtils.selectedDate)
+        monthYearText.text = formattedMonthYear(CalendarUtils.selectedDate)
         val days = daysInWeekArray(CalendarUtils.selectedDate)
         TimeGrid.fillHeader(dayHeader, days)
         TimeGrid.fillGrid(timeGrid, days, showTimes = false)

@@ -10,15 +10,16 @@ import java.time.LocalDate
 import java.time.LocalTime
 
 
+// loads and saves json data
 object CourseRepository {
     val courses: MutableList<Course> = mutableListOf()
     private var file: File? = null
     private var loaded = false
+    // used to ensure data is loaded. could use some error handling in case of malformed input file
     fun loadIfNot(context: Context) {
         if (loaded) return
         val f = File(context.applicationContext.filesDir, "courses.json")
         file = f
-        //courses.clear()
         if (f.exists() && f.length() > 0) {
             val arr = JSONArray(f.readText())
             for (i in 0 until arr.length()) {
@@ -31,21 +32,19 @@ object CourseRepository {
                     o.getInt("color")
                 )
                 val events = o.getJSONArray("events")
-
-                if (events != null) {
-                    for (j in 0 until events.length()) {
-                        val e = events.getJSONObject(j)
-                        course.events.add(
-                            Event(
-                                e.getString("name"),
-                                LocalDate.parse(e.getString("date")),
-                                LocalTime.parse(e.getString("time")),
-                                id,
-                                e.getInt("duration")
-                            )
+                for (j in 0 until events.length()) {
+                    val e = events.getJSONObject(j)
+                    course.events.add(
+                        Event(
+                            e.getString("name"),
+                            LocalDate.parse(e.getString("date")),
+                            LocalTime.parse(e.getString("time")),
+                            id,
+                            e.getInt("duration")
                         )
-                    }
+                    )
                 }
+
                 courses.add(course)
             }
         }
@@ -76,7 +75,10 @@ object CourseRepository {
         }
         file?.writeText(arr.toString())
     }
-    fun exportJson(selected: List<Course>): String {
+    // exports just essential data. figured it'd be best not to share course info and event names
+    // with other ppl, kind of a privacy concern
+    // would be nice to have an option for a full export for archive not sharing
+    fun exportEvents(selected: List<Course>): String {
         val arr = JSONArray()
         selected.forEach {c ->
             val events = JSONArray()
@@ -94,7 +96,9 @@ object CourseRepository {
             .put("calendar", arr)
             .toString(2)
     }
+
     var importedCalendar: List<Event> = emptyList()
+    //this one could really use validation since really any json file can be imported
     fun importCalendar(json: String) {
         val result = mutableListOf<Event>()
         val calendar = JSONObject(json).getJSONArray("calendar")
@@ -142,6 +146,7 @@ object CourseRepository {
         save()
     }
 
+    // maybe events should have ids so similar ones arent indistinguishable
     fun removeEvent(course: Course, event: Event) {
         course.events.remove(event)
         save()

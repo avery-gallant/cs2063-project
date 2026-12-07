@@ -14,22 +14,25 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import ca.unb.mobiledev.ecampus.adapters.ExportCourseAdapter
+import ca.unb.mobiledev.ecampus.adapters.ExportCalendarAdapter
 import java.io.File
-import java.io.IOException
+// NOTE: IOException is imported but never used.
 import java.time.LocalDate
+
 
 class CalendarExportActivity : AppCompatActivity() {
 
+    // selection is lost on rotation
     private val selectedIds = mutableSetOf<Int>()
 
     private val fileName get() = "ecampus_calendar_${LocalDate.now()}.json"
 
+    // 'Calendar saved' always shows even if it errors. could use error handling
     private val saveLauncher =
         registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
             if (uri == null) return@registerForActivityResult
             contentResolver.openOutputStream(uri)?.use { it.write(buildJson().toByteArray()) }
-            toast("Calendar saved")
+            Toast.makeText(this, "Calendar saved", Toast.LENGTH_SHORT).show()
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,19 +65,20 @@ class CalendarExportActivity : AppCompatActivity() {
 
         findViewById<RecyclerView>(R.id.exportList).apply {
             layoutManager = LinearLayoutManager(this@CalendarExportActivity)
-            adapter = ExportCourseAdapter(CourseRepository.courses.toList(), selectedIds)
+            adapter = ExportCalendarAdapter(CourseRepository.courses.toList(), selectedIds)
         }
 
         findViewById<Button>(R.id.exportButton).setOnClickListener { onExportPressed() }
     }
 
     private fun buildJson(): String =
-        CourseRepository.exportJson(CourseRepository.courses.filter { it.id in selectedIds })
+        CourseRepository.exportEvents(CourseRepository.courses.filter { it.id in selectedIds })
 
+    // checks the selection, then offers save vs share
     private fun onExportPressed() {
 
         if (selectedIds.isEmpty()) {
-            toast("No course selected")
+            Toast.makeText(this, "No course selected", Toast.LENGTH_SHORT).show()
             return
         }
         AlertDialog.Builder(this)
@@ -86,6 +90,7 @@ class CalendarExportActivity : AppCompatActivity() {
             .show()
     }
 
+    // could use error handling
     private fun sendByEmail() {
 
             val dir = File(cacheDir, "exports").apply { mkdirs() }
@@ -102,6 +107,4 @@ class CalendarExportActivity : AppCompatActivity() {
             startActivity(Intent.createChooser(send, "Send calendar"))
 
     }
-
-    private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
 }

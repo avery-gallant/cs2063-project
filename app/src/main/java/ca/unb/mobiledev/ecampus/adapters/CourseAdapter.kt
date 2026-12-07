@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import ca.unb.mobiledev.ecampus.models.Course
 import ca.unb.mobiledev.ecampus.R
 
+// loads coursess into course list recycler view
 class CourseAdapter(
     val items: MutableList<Course>,
     private val onOpen: (Course) -> Unit,
@@ -30,27 +31,24 @@ class CourseAdapter(
     override fun onBindViewHolder(holder: VH, position: Int) {
         holder.name.text = items[position].name
         holder.banner.setOnClickListener {
-            val pos = holder.bindingAdapterPosition
-            if (pos != RecyclerView.NO_POSITION) onOpen(items[pos])
+            onOpen(items[holder.bindingAdapterPosition])
         }
+        // delete button should be replaced with a dropdown menu
         holder.delete.setOnClickListener {
-            val pos = holder.bindingAdapterPosition
-            if (pos != RecyclerView.NO_POSITION) onDelete(items[pos])
+            onDelete(items[holder.bindingAdapterPosition])
         }
     }
 
     override fun getItemCount() = items.size
 
-    fun addFirst(course: Course) {
+    fun add(course: Course) {
         items.add(0, course)
         notifyItemInserted(0)
     }
 
     fun remove(course: Course) {
         val pos = items.indexOf(course)
-        if (pos >= 0) {
-            items.removeAt(pos)
-            notifyItemRemoved(pos)
-        }
+        items.removeAt(pos)
+        notifyItemRemoved(pos)
     }
 }

@@ -5,6 +5,7 @@ import android.graphics.drawable.GradientDrawable
 import android.view.View
 import android.widget.LinearLayout
 
+// fixed set of selectable course colors plus a helper that draws the swatch picker
 object CoursePalette {
     val colors: List<Int> = listOf(
         0xFFE53935.toInt(), // red
@@ -15,6 +16,7 @@ object CoursePalette {
         0xFF00897B.toInt()  // teal
     )
 
+    // built in code cause I couldnt think of a good way to do it in xml
     fun populate(row: LinearLayout, selected: Int, onPick: (Int) -> Unit) {
         row.removeAllViews()
         val d = row.resources.displayMetrics.density

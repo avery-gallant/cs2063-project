@@ -8,6 +8,7 @@ import ca.unb.mobiledev.ecampus.adapters.CalendarAdapter.OnItemListener
 import java.time.LocalDate
 
 
+// holds the views for one month-grid cell and forwards clicks to the listener
 class CalendarViewHolder(
     itemView: View,
     private val onItemListener: OnItemListener,

@@ -15,12 +15,15 @@ import ca.unb.mobiledev.ecampus.models.Event
 import java.time.LocalDate
 import java.time.LocalTime
 
-class EditEventActivity : AppCompatActivity() {
+// form for creating an event
+// theres no way to edit an existing event
+class AddEventActivity : AppCompatActivity() {
     private lateinit var eventNameET: EditText
     private lateinit var eventDateTV: TextView
     private lateinit var eventTimeTV: TextView
     private lateinit var courseSpinner: Spinner
     private lateinit var durationSpinner: Spinner
+    // durations are just fixed for now
     private val durationOptions = listOf(30, 60, 90, 120, 150, 180, 240)
 
     private var date: LocalDate = CalendarUtils.selectedDate
@@ -54,6 +57,7 @@ class EditEventActivity : AppCompatActivity() {
             this, android.R.layout.simple_spinner_dropdown_item, durationOptions.map {
                 val h = it / 60
                 val m = it % 60
+                // produces labels like '0 hr 30 min'. could be formatted more naturally
                 "$h hr $m min"
             }
         )
@@ -83,6 +87,9 @@ class EditEventActivity : AppCompatActivity() {
         eventTimeTV.text = "Time: " + CalendarUtils.formattedTime(time)
     }
 
+    // theres no check for events running past midnight
+    // and no overlap/conflict warning
+    // should have recurrence option
     fun saveEventAction(view: View?) {
         val name = eventNameET.text.toString().trim()
         if (name.isEmpty()) {

@@ -7,6 +7,7 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.TemporalAdjusters
 
 object CalendarUtils {
+    // current date shared by every calendar screen
     var selectedDate: LocalDate = LocalDate.now()
 
     fun formattedDate(date: LocalDate): String? {
@@ -14,16 +15,18 @@ object CalendarUtils {
         return date.format(formatter)
     }
 
+
     fun formattedTime(time: LocalTime): String? {
-        val formatter = DateTimeFormatter.ofPattern("hh:mm:ss a")
+        val formatter = DateTimeFormatter.ofPattern("hh:mm a")
         return time.format(formatter)
     }
 
-    fun monthYearFromDate(date: LocalDate): String? {
+    fun formattedMonthYear(date: LocalDate): String? {
         val formatter = DateTimeFormatter.ofPattern("MMMM yyyy")
         return date.format(formatter)
     }
 
+    // builds array for month grid including leading/trailing days from adjacent months
     fun daysInMonthArray(date: LocalDate): ArrayList<LocalDate> {
         val daysInMonthArray = ArrayList<LocalDate>()
         val yearMonth = YearMonth.from(date)
@@ -57,6 +60,7 @@ object CalendarUtils {
         return daysInMonthArray
     }
 
+    // returns the week (sunday to saturday) containing the given date
     fun daysInWeekArray(selectedDate: LocalDate): ArrayList<LocalDate> {
         val days = ArrayList<LocalDate>()
         var current = sundayForDate(selectedDate)

@@ -15,6 +15,8 @@ import androidx.core.view.updatePadding
 import ca.unb.mobiledev.ecampus.models.Course
 import ca.unb.mobiledev.ecampus.models.Event
 
+// just lists events currently. should eventually have other info
+// tapping an event should edit
 class CourseDetailActivity : AppCompatActivity() {
     private var course: Course? = null
     private lateinit var eventList: ListView
@@ -71,6 +73,7 @@ class CourseDetailActivity : AppCompatActivity() {
         eventList.adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, rows)
     }
 
+    // confirm deletion
     private fun confirmDelete(event: Event) {
         AlertDialog.Builder(this)
             .setMessage("Delete \"${event.name}\"?")
@@ -82,9 +85,10 @@ class CourseDetailActivity : AppCompatActivity() {
             .show()
     }
 
+    // onclick handler wired from xml
     fun newEventAction(view: View?) {
         startActivity(
-            Intent(this, EditEventActivity::class.java).putExtra("courseId", course?.id ?: -1)
+            Intent(this, AddEventActivity::class.java).putExtra("courseId", course?.id ?: -1)
         )
     }
 

@@ -16,14 +16,18 @@ import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
 
+// shared by daily/weekly/compare views. each day is a framelayout column
+// assumes 80dp per hour, hardcoded in several places. this ought to be more dynamic
 object TimeGrid {
     private val timeFormat = DateTimeFormatter.ofPattern("h:mm a")
 
+    // should be user configurable. free time window so night isnt marked as available
     private const val DAY_START_HOUR = 8
     private const val DAY_END_HOUR = 22
     fun dp(context: Context, value: Int): Int =
         (value * context.resources.displayMetrics.density).toInt()
 
+    // used by activities to scroll to a specified hour
     fun yForHour(context: Context, hour: Int): Int = dp(context, 80 * hour)
 
     fun fillHeader(header: LinearLayout, days: List<LocalDate>) {
@@ -42,18 +46,19 @@ object TimeGrid {
         }
     }
 
+    // importedEvents enables compare mode if populated
     fun fillGrid(
         grid: LinearLayout,
         days: List<LocalDate>,
         showTimes: Boolean,
-        theirEvents: List<Event>? = null
+        importedEvents: List<Event>? = null
     ) {
         grid.removeAllViews()
         val ctx = grid.context
         val totalHeight = dp(ctx, 80 * 24)
 
         for (day in days) {
-            val theirsToday = theirEvents?.filter { it.date == day }
+            val theirsToday = importedEvents?.filter { it.date == day }
             val column = buildDayColumn(ctx, day, showTimes, theirsToday)
             grid.addView(column, LinearLayout.LayoutParams(0, totalHeight, 1f))
         }
@@ -85,6 +90,7 @@ object TimeGrid {
         divider.setBackgroundColor(Color.LTGRAY)
         column.addView(divider, FrameLayout.LayoutParams(lineThickness, ViewGroup.LayoutParams.MATCH_PARENT))
 
+        // event boxes need the column's width, so theyre added after layout
         val placed = placeEvents(myEvents + (importedEvents ?: emptyList()))
         column.doOnLayout {
             column.post { addEventBoxes(column, placed, showTimes) }
@@ -191,6 +197,7 @@ object TimeGrid {
             box.setPadding(dp(ctx, 3), dp(ctx, 1), dp(ctx, 3), 0)
             box.ellipsize = TextUtils.TruncateAt.END
             box.maxLines = maxOf(1, height / dp(ctx, 16))
+            // imported events have courseId -1 so they fall back to gray
             box.setBackgroundColor(CourseRepository.getCourse(event.courseId)?.color ?: Color.GRAY)
 
             val params = FrameLayout.LayoutParams(laneWidth - gap * 2, height)

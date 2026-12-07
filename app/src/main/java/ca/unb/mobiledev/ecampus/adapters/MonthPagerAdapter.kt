@@ -6,7 +6,8 @@ import androidx.recyclerview.widget.RecyclerView
 import ca.unb.mobiledev.ecampus.CalendarUtils
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
-
+// supports smooth swiping between calendar pages. not implemented for days and weeks for lack of time
+//currently only supports +/- 5 years. also a "return to present" would be nice
 class MonthPagerAdapter(
     private val centerMonth: LocalDate,
     private val listener: CalendarAdapter.OnItemListener
@@ -21,10 +22,6 @@ class MonthPagerAdapter(
 
     fun monthForPosition(position: Int): LocalDate {
         return centerMonth.plusMonths((position - centerPage).toLong())
-    }
-
-    fun positionForMonth(month: LocalDate): Int {
-        return centerPage + ChronoUnit.MONTHS.between(centerMonth.withDayOfMonth(1), month.withDayOfMonth(1)).toInt()
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PageViewHolder {

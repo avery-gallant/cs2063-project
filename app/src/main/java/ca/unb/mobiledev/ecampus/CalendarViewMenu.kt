@@ -5,6 +5,7 @@ import android.content.Intent
 import android.view.View
 import android.widget.PopupMenu
 
+// view switcher menu. shared by calendar and export/import so logic moved to its own file
 object CalendarViewMenu {
 
 
@@ -27,7 +28,7 @@ object CalendarViewMenu {
                     0 -> activity.startActivity(Intent(activity, CalendarMonthlyActivity::class.java))
                     1 -> activity.startActivity(Intent(activity, CalendarWeeklyActivity::class.java))
                     2 -> activity.startActivity(Intent(activity, CalendarDailyActivity::class.java))
-                    else -> activity.startActivity(Intent(activity, CalendarCompareActivity::class.java))
+                    4 -> activity.startActivity(Intent(activity, CalendarCompareActivity::class.java))
                 }
                 activity.finish()
             }
