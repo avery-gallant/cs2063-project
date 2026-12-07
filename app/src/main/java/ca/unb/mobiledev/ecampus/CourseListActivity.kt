@@ -1,3 +1,4 @@
+
 package ca.unb.mobiledev.ecampus
 
 import android.content.Intent
@@ -7,7 +8,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.PopupWindow
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -16,98 +16,145 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import ca.unb.mobiledev.ecampus.adapters.CourseAdapter
 import ca.unb.mobiledev.ecampus.models.Course
-import ca.unb.mobiledev.ecampus.models.Event
 import com.google.android.material.textfield.TextInputEditText
 
-// courses in list should really show color somewhere
-class CourseListActivity : AppCompatActivity()
-{
+class CourseListActivity : AppCompatActivity() {
+
     private lateinit var courseAdapter: CourseAdapter
     private lateinit var courseRecycler: RecyclerView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        CourseRepository.loadIfNot(this)
 
+        CourseRepository.loadIfNot(this)
         setContentView(R.layout.activity_course_list)
 
-        val tBar = findViewById<View>(R.id.topBar)
-        ViewCompat.setOnApplyWindowInsetsListener(tBar as View) { view, insets ->
+        val topBar = findViewById<View>(R.id.topBar)
+
+        ViewCompat.setOnApplyWindowInsetsListener(topBar) { view, insets ->
             val bars = insets.getInsets(
-                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+                WindowInsetsCompat.Type.systemBars() or
+                        WindowInsetsCompat.Type.displayCutout()
             )
+
             view.updatePadding(top = bars.top)
             insets
         }
+
         val navBar = findViewById<View>(R.id.nav)
-        ViewCompat.setOnApplyWindowInsetsListener(navBar as View) { view, insets ->
+
+        ViewCompat.setOnApplyWindowInsetsListener(navBar) { view, insets ->
             val bars = insets.getInsets(
-                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+                WindowInsetsCompat.Type.systemBars() or
+                        WindowInsetsCompat.Type.displayCutout()
             )
-            view.updatePadding(bottom=bars.bottom)
+
+            view.updatePadding(bottom = bars.bottom)
             insets
         }
 
         courseAdapter = CourseAdapter(
-            CourseRepository.courses.asReversed().toMutableList(), ::openCourse, ::deleteCourse
+            CourseRepository.courses.asReversed().toMutableList(),
+            ::openCourse
         )
 
         courseRecycler = findViewById(R.id.courseRecyclerView)
+
         courseRecycler.layoutManager = LinearLayoutManager(this)
         courseRecycler.adapter = courseAdapter
 
-        findViewById<View>(R.id.nav).findViewById<Button>(R.id.homeNav)
-            .setOnClickListener { toCalendar() }
+        navBar.findViewById<Button>(R.id.homeNav)
+            .setOnClickListener {
+                toCalendar()
+            }
+    }
+
+    override fun onResume() {
+        super.onResume()
+
+        if (::courseAdapter.isInitialized) {
+            courseAdapter.notifyDataSetChanged()
+        }
     }
 
     fun toCalendar() {
-        startActivity(Intent(this, CalendarMonthlyActivity::class.java))
+        startActivity(
+            Intent(this, CalendarMonthlyActivity::class.java)
+        )
     }
 
     fun newCourse(view: View) {
-        val popupView = layoutInflater.inflate(R.layout.new_course_popup, null)
+        val popupView = layoutInflater.inflate(
+            R.layout.new_course_popup,
+            null
+        )
+
         val popup = PopupWindow(
             popupView,
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT,
             true
         )
+
         popup.isOutsideTouchable = false
         popup.elevation = 8f
 
         var chosenColor = CoursePalette.colors[0]
-        CoursePalette.populate(popupView.findViewById(R.id.colorRow), chosenColor) {
+
+        CoursePalette.populate(
+            popupView.findViewById(R.id.colorRow),
+            chosenColor
+        ) {
             chosenColor = it
         }
 
-        popupView.findViewById<Button>(R.id.buttonCancel).setOnClickListener { popup.dismiss() }
-        popupView.findViewById<Button>(R.id.buttonAccept).setOnClickListener {
-            val name = popupView.findViewById<TextInputEditText>(R.id.popupCourseName)
-                .text.toString().trim()
-            if (name.isNotEmpty()) {
+        popupView.findViewById<Button>(R.id.buttonCancel)
+            .setOnClickListener {
                 popup.dismiss()
-                val course = Course(name, "", CourseRepository.nextId(), chosenColor)
+            }
+
+        popupView.findViewById<Button>(R.id.buttonAccept)
+            .setOnClickListener {
+
+                val name = popupView
+                    .findViewById<TextInputEditText>(R.id.popupCourseName)
+                    .text
+                    .toString()
+                    .trim()
+
+                if (name.isEmpty()) {
+                    popupView
+                        .findViewById<TextInputEditText>(R.id.popupCourseName)
+                        .error = "Enter a course name"
+                    return@setOnClickListener
+                }
+
+                val course = Course(
+                    name,
+                    "",
+                    CourseRepository.nextId(),
+                    chosenColor
+                )
+
                 CourseRepository.add(course)
                 courseAdapter.add(course)
+
                 courseRecycler.scrollToPosition(0)
+                popup.dismiss()
             }
-        }
-        popup.showAtLocation(findViewById(R.id.mainview), Gravity.CENTER, 0, 0)
+
+        popup.showAtLocation(
+            findViewById(R.id.mainview),
+            Gravity.CENTER,
+            0,
+            0
+        )
     }
 
     private fun openCourse(course: Course) {
-        startActivity(Intent(this, CourseDetailActivity::class.java).putExtra("courseId", course.id))
+        startActivity(
+            Intent(this, CourseDetailActivity::class.java)
+                .putExtra("courseId", course.id)
+        )
     }
-
-    private fun deleteCourse(course: Course) {
-        AlertDialog.Builder(this)
-            .setMessage("Delete \"${course.name}\"?")
-            .setPositiveButton("Delete") { _, _ ->
-                courseAdapter.remove(course)
-                CourseRepository.remove(course)
-            }
-            .setNegativeButton("Cancel", null)
-            .show()
-    }
-
 }
