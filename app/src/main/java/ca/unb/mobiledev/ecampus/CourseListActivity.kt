@@ -151,11 +151,6 @@ class CourseListActivity : AppCompatActivity() {
         )
     }
 
-    //reflect changes made on details screen
-    override fun onResume() {
-        super.onResume()
-        courseAdapter.notifyDataSetChanged()
-    }
 
     private fun openCourse(course: Course) {
         startActivity(

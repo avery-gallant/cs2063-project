@@ -110,9 +110,9 @@ class CourseDetailActivity : AppCompatActivity() {
         )
 
         val rows = shownEvents.map { event ->
-            "${CalendarUtils.formattedDate(event.date)}  " +
+            event.name +
+                    "\n${CalendarUtils.formattedDate(event.date)}  " +
                     "${CalendarUtils.formattedTime(event.time)}\n" +
-                    event.name + 
                     "Duration: ${CalendarUtils.formattedDuration(event.durationMinutes)}"
         }
 

@@ -24,8 +24,8 @@ class CourseAdapter(
 
     class VH(view: View) : RecyclerView.ViewHolder(view) {
         val name: TextView = view.findViewById(R.id.courseName)
-        val banner: Button = view.findViewById(R.id.courseBanner)
-        /*val delete: Button = view.findViewById(R.id.courseDelete)
+        /*val banner: Button = view.findViewById(R.id.courseBanner)
+        val delete: Button = view.findViewById(R.id.courseDelete)
         val nextName: TextView = view.findViewById(R.id.nextEventName)
         val nextDate: TextView = view.findViewById(R.id.nextEventDate)
         val nextTime: TextView = view.findViewById(R.id.nextEventTime)*/
