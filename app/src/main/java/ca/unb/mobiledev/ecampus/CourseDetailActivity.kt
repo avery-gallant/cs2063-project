@@ -68,7 +68,7 @@ class CourseDetailActivity : AppCompatActivity() {
         val c = course ?: return
         shownEvents = c.events.sortedWith(compareBy({ it.date }, { it.time }))
         val rows = shownEvents.map {
-            "${CalendarUtils.formattedDate(it.date)}  ${CalendarUtils.formattedTime(it.time)}\n${it.name}"
+            "${CalendarUtils.formattedDate(it.date)} ${CalendarUtils.formattedTime(it.time)}\n${it.name}\nDuration: ${CalendarUtils.formattedDuration(it.durationMinutes)}"
         }
         eventList.adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, rows)
     }

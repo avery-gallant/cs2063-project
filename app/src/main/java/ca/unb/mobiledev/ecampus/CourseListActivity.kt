@@ -95,6 +95,12 @@ class CourseListActivity : AppCompatActivity()
         popup.showAtLocation(findViewById(R.id.mainview), Gravity.CENTER, 0, 0)
     }
 
+    //reflect changes made on details screen
+    override fun onResume() {
+        super.onResume()
+        courseAdapter.notifyDataSetChanged()
+    }
+
     private fun openCourse(course: Course) {
         startActivity(Intent(this, CourseDetailActivity::class.java).putExtra("courseId", course.id))
     }

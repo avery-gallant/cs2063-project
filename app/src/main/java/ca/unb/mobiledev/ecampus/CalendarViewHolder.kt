@@ -24,6 +24,11 @@ class CalendarViewHolder(
         dayOfMonth = itemView.findViewById(R.id.cellDayText)
         eventContainer = itemView.findViewById(R.id.eventContainer)
         itemView.setOnClickListener(this)
+        itemView.setOnLongClickListener {
+            val pos = bindingAdapterPosition
+            onItemListener.onItemLongClick(pos, days[pos])
+            true // consume so the long press doesnt also fire a click
+        }
         this.days = days
     }
 

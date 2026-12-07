@@ -18,89 +18,83 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"/>
 
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/nameGuideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.42" />
+
     <TextView
         android:id="@+id/courseName"
-        android:layout_width="109dp"
-        android:layout_height="50dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="8dp"
         android:elevation="10dp"
-        android:paddingTop="3dp"
-        android:text="CS2063"
+        android:ellipsize="end"
+        android:maxLines="1"
         android:textColor="@color/black"
-        android:textSize="30dp"
+        android:textSize="28sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.075"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/courseName7"
-        android:layout_width="66dp"
-        android:layout_height="28dp"
-        android:elevation="10dp"
-        android:paddingTop="3dp"
-        android:text="Next:"
-        android:textColor="@color/black"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.426"
+        app:layout_constraintEnd_toStartOf="@id/nameGuideline"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.347" />
+        tools:text="CS2063" />
 
-    <TextView
-        android:id="@+id/courseName9"
-        android:layout_width="146dp"
-        android:layout_height="28dp"
+    <LinearLayout
+        android:id="@+id/nextEventBlock"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
         android:elevation="10dp"
-        android:paddingTop="3dp"
-        android:text="Input deliverables"
-        android:textColor="@color/black"
-        android:textSize="14sp"
-        android:textStyle="italic"
+        android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.754"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.347" />
+        app:layout_constraintEnd_toStartOf="@id/courseDelete"
+        app:layout_constraintStart_toEndOf="@id/nameGuideline"
+        app:layout_constraintTop_toTopOf="parent">
 
-    <TextView
-        android:id="@+id/courseName10"
-        android:layout_width="146dp"
-        android:layout_height="28dp"
-        android:elevation="10dp"
-        android:paddingTop="3dp"
-        android:text="Input deliverables"
-        android:textColor="@color/black"
-        android:textSize="14sp"
-        android:textStyle="italic"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.754"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.777" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Next event"
+            android:textColor="@color/gray"
+            android:textSize="11sp" />
 
-    <TextView
-        android:id="@+id/courseName8"
-        android:layout_width="66dp"
-        android:layout_height="28dp"
-        android:elevation="10dp"
-        android:paddingTop="3dp"
-        android:text="Due:"
-        android:textColor="@color/black"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.426"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.777" />
+        <TextView
+            android:id="@+id/nextEventName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            tools:text="Assignment 2 due" />
+
+        <TextView
+            android:id="@+id/nextEventDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/black"
+            android:textSize="13sp"
+            tools:text="Mon, Dec 7" />
+
+        <TextView
+            android:id="@+id/nextEventTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/black"
+            android:textSize="13sp"
+            android:textStyle="italic"
+            tools:text="9:00 AM" />
+    </LinearLayout>
 
     <Button
         android:id="@+id/courseDelete"

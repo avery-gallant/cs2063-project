@@ -19,6 +19,7 @@ class CalendarAdapter(
     private val days: ArrayList<LocalDate>,
     private val onItemListener: OnItemListener
 ) : RecyclerView.Adapter<CalendarViewHolder?>() {
+
     // get all events if month. week handled elsewhere
     private val eventsByDate: Map<LocalDate, List<Event>> =
         if (days.size > 15) CourseRepository.eventsByDate() else emptyMap()
@@ -72,7 +73,6 @@ class CalendarAdapter(
                 ).apply { topMargin = (2 * d).toInt() }
             })
         }
-
     }
 
     override fun getItemCount(): Int {
@@ -80,6 +80,9 @@ class CalendarAdapter(
     }
 
     interface OnItemListener {
+        // tap: select the day
         fun onItemClick(position: Int, date: LocalDate?)
+        // long press: add an event on that day
+        fun onItemLongClick(position: Int, date: LocalDate?)
     }
 }
