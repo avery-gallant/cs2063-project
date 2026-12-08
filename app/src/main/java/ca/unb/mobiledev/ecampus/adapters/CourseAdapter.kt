@@ -24,11 +24,10 @@ class CourseAdapter(
 
     class VH(view: View) : RecyclerView.ViewHolder(view) {
         val name: TextView = view.findViewById(R.id.courseName)
-        /*val banner: Button = view.findViewById(R.id.courseBanner)
-        val delete: Button = view.findViewById(R.id.courseDelete)
+        val nextTitle: TextView = view.findViewById(R.id.nextEventTitle)
         val nextName: TextView = view.findViewById(R.id.nextEventName)
         val nextDate: TextView = view.findViewById(R.id.nextEventDate)
-        val nextTime: TextView = view.findViewById(R.id.nextEventTime)*/
+        val nextTime: TextView = view.findViewById(R.id.nextEventTime)
         val subtitle: TextView = view.findViewById(R.id.courseSubtitle)
         val colorDot: View = view.findViewById(R.id.courseColorDot)
 
@@ -42,16 +41,18 @@ class CourseAdapter(
     }
 
     override fun onBindViewHolder(holder: VH, position: Int) {
-/*
+
         holder.name.text = items[position].name
 
         // format next upcoming event for this course
         val next = items[position].getNextEvent()
         if (next == null) {
-            holder.nextName.text = "No upcoming events"
+            holder.nextTitle.visibility = View.GONE
+            holder.nextName.visibility = View.GONE
             holder.nextDate.visibility = View.GONE
             holder.nextTime.visibility = View.GONE
         } else {
+            holder.nextTitle.text = "Next Up:"
             holder.nextName.text = next.name
 
             // figured it should only show the year when the event isn't in the current year
@@ -59,12 +60,12 @@ class CourseAdapter(
                 if (next.date.year == LocalDate.now().year) dateFormat else dateFormatWithYear
             )
             holder.nextTime.text = next.time.format(timeFormat)
+            holder.nextTitle.visibility = View.VISIBLE
             holder.nextDate.visibility = View.VISIBLE
             holder.nextTime.visibility = View.VISIBLE
+            holder.nextName.visibility = View.VISIBLE
         }
-        holder.banner.setOnClickListener {
-            onOpen(items[holder.bindingAdapterPosition])
-*/
+
         val course = items[position]
 
         holder.name.text = course.name
@@ -72,7 +73,7 @@ class CourseAdapter(
         val eventCount = course.events.size
 
         holder.subtitle.text = when (eventCount) {
-            0 -> "No events yet"
+            0 -> "No events"
             1 -> "1 event"
             else -> "$eventCount events"
         }
