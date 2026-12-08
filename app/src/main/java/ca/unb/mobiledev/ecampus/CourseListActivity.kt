@@ -99,7 +99,7 @@ class CourseListActivity : AppCompatActivity() {
         )
 
         popup.isOutsideTouchable = false
-        popup.elevation = 8f
+
 
         var chosenColor = CoursePalette.colors[0]
 

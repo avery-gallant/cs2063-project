@@ -10,7 +10,7 @@
         android:layout_width="0dp"
         android:layout_height="50dp"
         android:background="@color/orange"
-        android:text="🧮"
+        android:text="📓"
         android:textSize="34dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/homeNav"
@@ -25,20 +25,7 @@
         android:text="📅"
         android:textSize="34dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/setNav"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/calcNav"/>
-
-    <Button
-        android:id="@+id/setNav"
-        android:layout_width="0dp"
-        android:layout_height="50dp"
-        android:background="@color/orange"
-        android:text="•••"
-        android:textSize="34dp"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/homeNav" />
+        app:layout_constraintStart_toEndOf="@+id/calcNav" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
