@@ -1,6 +1,12 @@
 package ca.unb.mobiledev.ecampus
 
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -11,6 +17,11 @@ import java.time.LocalDate
 // NOTE: this kotlin.jvm.java import is unnecessary.
 import kotlin.jvm.java
 import android.widget.ImageButton
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.app.ActivityCompat
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -70,7 +81,22 @@ class CalendarMonthlyActivity : AppCompatActivity(), CalendarAdapter.OnItemListe
         findViewById<ImageButton>(R.id.menuButton).setOnClickListener {
             CalendarViewMenu.show(this, it, 0)
         }
+
+        val requestPermissionLauncher = registerForActivityResult(
+            ActivityResultContracts.RequestPermission()
+        ) { isGranted: Boolean ->
+            if (isGranted) {
+            }
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+
     }
+
 
     // select tapped date
     override fun onItemClick(position: Int, date: LocalDate?) {
