@@ -73,6 +73,8 @@ class CourseListActivity : AppCompatActivity() {
         super.onResume()
 
         if (::courseAdapter.isInitialized) {
+            courseAdapter.items.clear()
+            courseAdapter.items.addAll(CourseRepository.courses.asReversed())
             courseAdapter.notifyDataSetChanged()
         }
     }
