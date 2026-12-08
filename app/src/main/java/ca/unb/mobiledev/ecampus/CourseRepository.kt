@@ -7,7 +7,9 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.LocalTime
+import java.time.ZoneId
 
 
 // loads and saves json data
@@ -15,8 +17,11 @@ object CourseRepository {
     val courses: MutableList<Course> = mutableListOf()
     private var file: File? = null
     private var loaded = false
+    private var appContext: Context? = null
+
     // used to ensure data is loaded. could use some error handling in case of malformed input file
     fun loadIfNot(context: Context) {
+        appContext = context.applicationContext
         if (loaded) return
         val f = File(context.applicationContext.filesDir, "courses.json")
         file = f
@@ -74,6 +79,9 @@ object CourseRepository {
             )
         }
         file?.writeText(arr.toString())
+
+        // keep notification scheduling in sync
+        appContext?.let { NotificationScheduleHelper.reschedule(it) }
     }
     // exports just essential data. figured it'd be best not to share course info and event names
     // with other ppl, kind of a privacy concern
@@ -143,6 +151,7 @@ object CourseRepository {
 
     fun addEvent(course: Course, event: Event) {
         course.events.add(event)
+
         save()
     }
 
@@ -157,4 +166,13 @@ object CourseRepository {
 
     fun eventsByDate(): Map<LocalDate, List<Event>> =
         courses.flatMap { it.events }.sortedBy { it.time }.groupBy { it.date }
+
+
+    fun toEpochMillis(date: LocalDate, time: LocalTime): Long {
+        val dateTime = LocalDateTime.of(date, time)
+        return dateTime
+            .atZone(ZoneId.systemDefault())
+            .toInstant()
+            .toEpochMilli()
+    }
 }
